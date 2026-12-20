@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Score | RuralAthlete</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    .score-container {
+      max-width: 900px;
+      margin: 3rem auto 6rem;
+      padding: 0 1.5rem;
+    }
+    .score-hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2.5rem;
+    }
+    .score-dial {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(#0f172a 60%, transparent 61%), conic-gradient(#f59e0b 0% 75%, rgba(255, 255, 255, 0.1) 75% 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(245, 158, 11, 0.3);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+    }
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #f59e0b;
+      line-height: 1;
+    }
+    .score-max {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .score-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .score-detail-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.92rem;
+    }
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+    .recommendation-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      color: #166534;
+    }
+    @media (max-width: 700px) {
+      .score-hero-card { grid-template-columns: 1fr; text-align: center; }
+      .score-dial { margin: 0 auto; }
+      .score-details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Sticky Header -->
+  <header class="site-header">
+    <a href="home.html" class="brand-wrapper">
+      <div class="brand-symbol">R</div>
+      <span class="brand-text">RURAL <span>ATHLETE</span></span>
+    </a>
+    <div style="display: flex; gap: 1.25rem; align-items: center;">
+      <a href="athlete-dashboard.html" style="text-decoration: none; font-weight: 600; color: var(--text-secondary); font-size: 0.9rem;">← Dashboard</a>
+      <a href="home.html" style="text-decoration: none; font-weight: 600; color: var(--accent-blue); font-size: 0.9rem;">Home</a>
+    </div>
+  </header>
+
+  <main class="score-container">
+    <!-- Score Hero Card -->
+    <div class="score-hero-card">
+      <div class="score-dial" id="scoreDial">
+        <span class="score-number" id="displayScore">--</span>
+        <span class="score-max">/ 100</span>
+      </div>
+      <div>
+        <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-gold); font-weight: 800;">
+          Talent Assessment Record
+        </span>
+        <h1 style="font-size: 2.2rem; font-weight: 800; margin: 0.35rem 0 0.75rem;">Your Athlete Talent Index</h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5;" id="scoreStatusDesc">
+          Loading your verified assessment data from the database...
+        </p>
+      </div>
+    </div>
+
+    <!-- Empty State (When no assessment is submitted yet) -->
+    <div id="noAssessmentBox" style="display: none; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 3.5rem 2rem; text-align: center; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem;">
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.75rem;">No Assessment Records Found</h3>
+      <p style="color: var(--text-secondary); max-width: 520px; margin: 0 auto 1.75rem; font-size: 0.95rem;">
+        You have not submitted your physical and sports assessment yet. Complete the 3-step assessment to generate your provisional talent score.
+      </p>
+      <a href="talent-flow.html" class="btn-primary-large" style="font-size: 1rem; padding: 0.85rem 1.75rem;">
+        Complete Show Your Talent Flow
+      </a>
+    </div>
+
+    <!-- Breakdown Details Grid -->
+    <div class="score-details-grid" id="scoreDetailsGrid">
+      <div class="score-detail-box">
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Submitted Measurements</h3>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">100m Sprint</span>
+          <strong id="valSprint">—</strong>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Long Jump</span>
+          <strong id="valLongJump">—</strong>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Vertical Jump</span>
+          <strong id="valVerticalJump">—</strong>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Endurance Metric</span>
+          <strong id="valEndurance">—</strong>
+        </div>
+      </div>
+
+      <div class="score-detail-box">
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Verification & Formula</h3>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Assessment Status</span>
+          <span id="valStatus" style="font-weight: 700; color: #b45309;">Self-Reported</span>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Score Type</span>
+          <strong id="valType">Provisional</strong>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Scouting Visibility</span>
+          <strong id="valVisibility">Public</strong>
+        </div>
+        <div class="metric-row">
+          <span style="color: var(--text-secondary);">Sport Discipline</span>
+          <strong id="valSport">Football</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations & Next Steps -->
+    <div class="recommendation-card" id="recommendationCard">
+      <h4 style="font-weight: 800; font-size: 1.05rem; margin-bottom: 0.4rem;">Next Step: Upgrade to Verified Status</h4>
+      <p style="font-size: 0.92rem; line-height: 1.55;">
+        Self-reported scores let coaches discover your promise, but verified scores carry maximum authority. Upload official tournament certificates or attend a district trial in Dakshina Kannada to receive an official accredited verification.
+      </p>
+      <div style="margin-top: 1rem;">
+        <a href="upload-certificate.html" style="color: #15803d; font-weight: 700; text-decoration: underline; font-size: 0.9rem;">
+          Upload Tournament Certificate →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const displayScore = document.getElementById("displayScore");
+      const scoreDial = document.getElementById("scoreDial");
+      const scoreStatusDesc = document.getElementById("scoreStatusDesc");
+      const noAssessmentBox = document.getElementById("noAssessmentBox");
+      const scoreDetailsGrid = document.getElementById("scoreDetailsGrid");
+
+      if (!window.supabaseClient) {
+        showEmpty("Database connection unavailable. Please check supabase-config.js.");
+        return;
+      }
+
+      try {
+        const guard = typeof enforceRoleGuard === "function"
+          ? await enforceRoleGuard(["athlete", "admin"])
+          : null;
+
+        if (typeof enforceRoleGuard === "function" && !guard) {
+          return; // enforceRoleGuard already issued redirect
+        }
+
+        const user = guard?.user || (await supabaseClient.auth.getSession()).data?.session?.user;
+        if (!user) {
+          window.location.replace("login.html");
+          return;
+        }
+
+        // Fetch latest assessment for logged in athlete using exact user_id column
+        const { data, error } = await supabaseClient
+          .from("assessments")
+          .select("*")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (error) {
+          console.error("[RuralAthlete] Assessment fetch error:", error);
+          showEmpty("Could not load assessment from database: " + error.message);
+          return;
+        }
+
+        if (!data) {
+          showEmpty();
+          return;
+        }
+
+        // Populate Real Values
+        const score = data.talent_score ?? 50;
+        displayScore.textContent = score;
+        if (scoreDial) {
+          scoreDial.style.background = `radial-gradient(#0f172a 60%, transparent 61%), conic-gradient(#f59e0b 0% ${score}%, rgba(255, 255, 255, 0.1) ${score}% 100%)`;
+        }
+
+        scoreStatusDesc.textContent = `Calculated on ${new Date(data.created_at).toLocaleDateString()}. Status: ${data.verification_status}. This score represents physical benchmarking against Karnataka age-division athletic standards.`;
+
+        document.getElementById("valSprint").textContent = data.sprint_100m != null ? data.sprint_100m + " s" : "Not recorded";
+        document.getElementById("valLongJump").textContent = data.long_jump != null ? data.long_jump + " m" : "Not recorded";
+        document.getElementById("valVerticalJump").textContent = data.vertical_jump != null ? data.vertical_jump + " cm" : "Not recorded";
+        document.getElementById("valEndurance").textContent =
+          data.sport_specific_metric ||
+          (data.endurance_beep != null ? `Beep Level ${data.endurance_beep}` : "Not recorded");
+        document.getElementById("valStatus").textContent = data.verification_status || "Self-Reported";
+        document.getElementById("valType").textContent = data.provisional_score ? "Provisional (Self-Reported)" : "Accredited Verified";
+        document.getElementById("valVisibility").textContent = (data.visibility || "public").toUpperCase();
+        document.getElementById("valSport").textContent = data.sport || "—";
+
+      } catch (e) {
+        console.error("[RuralAthlete] Talent score load error:", e);
+        showEmpty("Error loading talent score: " + (e.message || "Unknown error"));
+      }
+
+      function showEmpty(customDesc) {
+        if (noAssessmentBox) noAssessmentBox.style.display = "block";
+        if (scoreDetailsGrid) scoreDetailsGrid.style.display = "none";
+        if (displayScore) displayScore.textContent = "—";
+        if (scoreStatusDesc) {
+          scoreStatusDesc.textContent = customDesc || "No assessment on file. Complete Show Your Talent to calculate your score.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuralAthlete | Athlete Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #07111b;
+      color: #f3f7f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 6%;
+      border-bottom: 1px solid #263b40;
+      background: #0d1b24;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: #b7f34a;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .logout {
+      padding: 11px 16px;
+      color: #f3f7f5;
+      background: #263b40;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      color: #c5d4ee;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .header-nav a:hover {
+      background: #172a36;
+      color: #b7f34a;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 38px 22px 55px;
+    }
+
+    .welcome {
+      padding: 30px;
+      border: 1px solid #29423f;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #12352f, #10202a 75%);
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: #b7f34a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: #b4c6c0;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      padding: 23px;
+      border: 1px solid #263b40;
+      border-radius: 16px;
+      background: #0d1b24;
+      min-width: 0;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .label {
+      color: #91a6a2;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .value {
+      font-size: 17px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .score {
+      color: #b7f34a;
+      font-size: 36px;
+      font-weight: 900;
+      margin: 8px 0;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 20px;
+      color: #b7f34a;
+      background: #203325;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .assessment p,
+    .assessment li {
+      color: #a9bbb6;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .assessment ul {
+      padding-left: 20px;
+      margin: 12px 0 20px;
+    }
+
+    .primary {
+      display: inline-block;
+      padding: 13px 17px;
+      background: #b7f34a;
+      color: #102018;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .notice {
+      margin-top: 20px;
+      color: #a9bbb6;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    #pageMessage {
+      color: #b7f34a;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #758b8a;
+      font-size: 12px;
+      padding: 25px;
+      border-top: 1px solid #263b40;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 17px 20px;
+      }
+
+      .welcome {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">RURAL<span>ATHLETE</span></div>
+    <nav class="header-nav" aria-label="Athlete navigation">
+      <a href="home.html">Portal Home</a>
+      <a href="talent-flow.html">Take Assessment</a>
+      <a href="talent-score.html">Talent Score</a>
+      <a href="upload-certificate.html">Certificates</a>
+      <button class="logout" id="logoutBtn">Log out</button>
+    </nav>
+  </header>
+
+  <main id="dashboardMain" style="visibility: hidden;">
+    <div id="pageMessage">Checking your account...</div>
+
+    <section class="welcome">
+      <div class="eyebrow">Athlete dashboard</div>
+      <h1>Welcome, <span id="athleteName">Athlete</span>!</h1>
+      <p>
+        Your journey starts here. Track your sports performance,
+        build your athlete profile, and prepare to get discovered.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Your Profile</h2>
+        <p class="label">Full name</p>
+        <p class="value" id="profileName">Loading...</p>
+
+        <br>
+
+        <p class="label">District</p>
+        <p class="value" id="profileDistrict">Loading...</p>
+
+        <br>
+
+        <p class="label">Account type</p>
+        <p class="value" id="profileRole">Loading...</p>
+      </article>
+
+      <article class="card">
+        <h2>Talent Score</h2>
+        <div style="position:relative;width:120px;height:120px;margin:8px 0 12px;display:flex;align-items:center;justify-content:center;">
+          <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;inset:0;transform:rotate(-90deg);">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10"></circle>
+            <circle id="talentScoreRing" cx="60" cy="60" r="48" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" style="transition:stroke-dashoffset 0.8s ease, stroke 0.4s ease;"></circle>
+          </svg>
+          <div class="score" id="dashTalentScore" style="margin:0;font-size:1.5rem;line-height:1;">--<span style="font-size:13px">/100</span></div>
+        </div>
+        <span class="status" id="dashScoreStatus">Not assessed yet</span>
+        <p class="notice" id="dashScoreNotice">
+          Your score will appear after you complete a sports assessment.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Assessment Status</h2>
+        <span class="status" id="dashAssessStatus">Not started</span>
+        <p class="notice" id="dashAssessNotice">
+          Record your sport and performance results to begin your talent
+          assessment.
+        </p>
+      </article>
+    </section>
+
+    <section class="card assessment">
+      <h2>Your next steps</h2>
+      <p>Prepare your RuralAthlete profile for talent scouting.</p>
+      <ul>
+        <li>Choose your sport and event.</li>
+        <li>Record your performance results.</li>
+        <li>Build a profile that can be reviewed by approved scouts.</li>
+      </ul>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+        <a href="talent-flow.html" class="primary" id="assessmentBtn">
+          Start 3-Step Assessment →
+        </a>
+        <a href="talent-score.html" class="logout" style="text-decoration: none; display: inline-block;">
+          View Full Talent Score
+        </a>
+        <a href="upload-certificate.html" class="logout" style="text-decoration: none; display: inline-block;">
+          Upload Certificate
+        </a>
+      </div>
+
+      <p class="notice">
+        Submit your 3-step assessment in Show Your Talent to generate your Provisional Talent Score and appear to approved scouts.
+      </p>
+    </section>
+
+    <section class="card assessment">
+      <h2 style="margin:0 0 6px;">Upcoming Verified Trials &amp; Opportunities</h2>
+      <p style="margin:0 0 12px;color:#94a3b8;font-size:0.88rem;">Active verified selections and trials from approved organizations.</p>
+      <div id="verifiedOppsList" style="display:flex;flex-direction:column;gap:8px;color:#94a3b8;font-size:0.88rem;">Loading verified opportunities...</div>
+    </section>
+
+<section class="card assessment">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+    <div>
+      <h2 style="margin:0;">Assessment History &amp; Yearly Upgrade</h2>
+      <p style="margin:4px 0 0;">Review your year-wise sports performance results or submit/update a specific year.</p>
+    </div>
+    <button type="button" id="toggleUpgradeYearBtn" class="logout" style="cursor:pointer;border:1px solid #38bdf866;background:#0f172a;color:#38bdf8;">
+      + Upgrade Profile (Year-Wise)
+    </button>
+  </div>
+
+  <form id="upgradeYearForm" style="display:none;margin:14px 0 18px;padding:16px;border:1px solid #38bdf844;border-radius:12px;background:#07122b;">
+    <h3 style="margin:0 0 12px;font-size:1rem;color:#e2e8f0;">Submit / Update Year-Wise Profile &amp; Assessment</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Assessment Year *</label>
+        <select id="upgYear" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Sport *</label>
+        <select id="upgSport" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;">
+          <option value="Athletics">Athletics</option>
+          <option value="Football">Football</option>
+          <option value="Kabaddi">Kabaddi</option>
+          <option value="Volleyball">Volleyball</option>
+          <option value="Cricket">Cricket</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Age (8–45)</label>
+        <input type="number" id="upgAge" min="8" max="45" placeholder="e.g. 17" style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">100m Sprint (9–30 s)</label>
+        <input type="number" step="0.01" min="9" max="30" id="upgSprint" placeholder="e.g. 11.80" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Long Jump (1–9 m)</label>
+        <input type="number" step="0.01" min="1" max="9" id="upgLongJump" placeholder="e.g. 5.40" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Vertical Jump (10–120 cm)</label>
+        <input type="number" step="0.1" min="10" max="120" id="upgVertJump" placeholder="e.g. 52.0" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Endurance Beep (1–21)</label>
+        <input type="number" step="0.1" min="1" max="21" id="upgEndurance" placeholder="e.g. 9.5" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Talent Score (Auto 0–100)</label>
+        <input type="number" min="0" max="100" id="upgScore" readonly placeholder="Auto-calculated" style="width:100%;padding:8px;border-radius:6px;border:1px solid #38bdf866;background:#0f172a;color:#38bdf8;font-weight:700;cursor:not-allowed;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Playing Position / Sport Metric</label>
+        <input type="text" id="upgPosition" placeholder="e.g. Raider / Striker / 100m" style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Events Participated / Achievements</label>
+        <input type="text" id="upgEvents" placeholder="e.g. District Kabaddi 2026" style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Performance Video URL (Optional)</label>
+        <input type="url" id="upgVideoUrl" placeholder="https://youtube.com/..." style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:4px;">Visibility</label>
+        <select id="upgVisibility" style="width:100%;padding:8px;border-radius:6px;border:1px solid #334155;background:#020617;color:#f8fafc;">
+          <option value="public">Public (All Visitors &amp; Scouts)</option>
+          <option value="scouts_only">Scouts Only</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button type="submit" id="upgSubmitBtn" class="logout" style="cursor:pointer;background:#2563eb;color:#fff;border:none;">Save Year-Wise Assessment</button>
+      <span id="upgStatusMsg" style="font-size:0.85rem;color:#94a3b8;"></span>
+    </div>
+  </form>
+
+  <div id="assessmentHistory">
+    <p>Your assessment history will appear here.</p>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    RuralAthlete · Discover rural sports talent across Karnataka
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+
+  <script>
+    const pageMessage = document.getElementById("pageMessage");
+    const dashboardMain = document.getElementById("dashboardMain");
+
+    async function loadDashboard() {
+      try {
+        if (!window.supabase || typeof supabaseClient === "undefined" || !supabaseClient) {
+          throw new Error("Supabase did not load. Check supabase-config.js.");
+        }
+
+        // Session & Role Guard: redirect unauthenticated to login.html, scouts to scout-dashboard.html
+        const guard = await enforceRoleGuard(["athlete"]);
+        if (!guard) return; // redirect already issued
+
+        const { user, role, profile: ensuredProfile } = guard;
+        dashboardMain.style.visibility = "visible";
+
+        const { data: queriedProfile, error: profileError } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (profileError) {
+          console.warn("[RuralAthlete] Profile query warning:", profileError.message);
+        }
+
+        const profile = queriedProfile || ensuredProfile || null;
+
+        const roleLabels = {
+          admin: "Admin",
+          scout: "Coach / Scout",
+          scout_pending: "Coach / Scout (Pending Approval)",
+          athlete: "Athlete"
+        };
+
+        document.getElementById("profileRole").textContent = roleLabels[role] || "Athlete";
+
+        const name =
+          profile?.full_name ||
+          user.user_metadata?.full_name ||
+          (user.email ? user.email.split("@")[0] : "Athlete");
+
+        document.getElementById("athleteName").textContent = name;
+        document.getElementById("profileName").textContent = name;
+        const district = profile?.district || user.user_metadata?.district || "Not provided";
+        const taluk = profile?.taluk || user.user_metadata?.taluk || null;
+        const locationText = taluk && district !== "Not provided"
+          ? `${taluk}, ${district}`
+          : district;
+        document.getElementById("profileDistrict").textContent = locationText;
+
+        pageMessage.textContent = "Your account is connected. Welcome to RuralAthlete!";
+
+        await loadAssessmentHistory(user.id);
+      } catch (error) {
+        console.error("Dashboard error:", error);
+        pageMessage.textContent = "Could not load your profile: " + error.message;
+      }
+    }
+
+    async function loadAssessmentHistory(userId) {
+      const history = document.getElementById("assessmentHistory");
+      const dashTalentScore = document.getElementById("dashTalentScore");
+      const dashScoreStatus = document.getElementById("dashScoreStatus");
+      const dashScoreNotice = document.getElementById("dashScoreNotice");
+      const dashAssessStatus = document.getElementById("dashAssessStatus");
+      const dashAssessNotice = document.getElementById("dashAssessNotice");
+
+      if (!history) return;
+      history.textContent = "Loading your assessment history...";
+
+      try {
+        const { data, error } = await supabaseClient
+          .from("assessments")
+          .select("*")
+          .eq("user_id", userId)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        window.__yearlyAssessments = data || [];
+        history.replaceChildren();
+
+        if (!data || data.length === 0) {
+          history.textContent =
+            "No assessments yet. Submit your first sports assessment to see it here.";
+          return;
+        }
+
+        // Populate top summary cards using latest assessment
+        const latest = data[0];
+        if (dashTalentScore) {
+          const scoreNum = Number(latest.talent_score);
+          const hasScore = !Number.isNaN(scoreNum) && latest.talent_score !== null && latest.talent_score !== undefined;
+          const clamped = hasScore ? Math.max(0, Math.min(100, scoreNum)) : 0;
+          const tierColor = !hasScore ? "#38bdf8" : clamped >= 80 ? "#10b981" : clamped >= 60 ? "#f59e0b" : "#38bdf8";
+
+          dashTalentScore.replaceChildren(
+            document.createTextNode(hasScore ? clamped : "--")
+          );
+          const suffix = document.createElement("span");
+          suffix.style.fontSize = "13px";
+          suffix.textContent = "/100";
+          dashTalentScore.appendChild(suffix);
+          dashTalentScore.style.color = tierColor;
+
+          const ring = document.getElementById("talentScoreRing");
+          if (ring) {
+            const circumference = 301.59;
+            ring.style.stroke = tierColor;
+            ring.style.strokeDashoffset = hasScore
+              ? String(circumference * (1 - clamped / 100))
+              : String(circumference);
+          }
+        }
+        if (dashScoreStatus) {
+          dashScoreStatus.textContent = latest.provisional_score
+            ? "Provisional Score"
+            : "Verified Score";
+        }
+        if (dashScoreNotice) {
+          dashScoreNotice.textContent = `Latest sport: ${latest.sport} (${new Date(latest.created_at).toLocaleDateString("en-IN")})`;
+        }
+        if (dashAssessStatus) {
+          dashAssessStatus.textContent = latest.verification_status || "Self-Reported";
+        }
+        if (dashAssessNotice) {
+          dashAssessNotice.textContent = `${data.length} assessment${data.length === 1 ? "" : "s"} recorded. Visibility: ${(latest.visibility || "public").toUpperCase()}.`;
+        }
+
+        // Year-Wise Talent Score Progress Chart (#8)
+        const yearlyScores = data
+          .filter((d) => d.talent_score !== null && d.talent_score !== undefined)
+          .map((d) => ({
+            year: d.assessment_year || new Date(d.created_at).getFullYear(),
+            score: Number(d.talent_score)
+          }))
+          .sort((a, b) => a.year - b.year);
+
+        if (yearlyScores.length > 0) {
+          const chartBox = document.createElement("div");
+          chartBox.style.cssText = "padding:16px;margin-bottom:16px;border:1px solid #38bdf844;border-radius:12px;background:#07122b;";
+          const chartTitle = document.createElement("h3");
+          chartTitle.textContent = "Year-Wise Talent Score Progress";
+          chartTitle.style.cssText = "margin:0 0 12px;font-size:1rem;color:#e2e8f0;";
+          chartBox.appendChild(chartTitle);
+
+          const barsWrap = document.createElement("div");
+          barsWrap.style.cssText = "display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:18px;";
+          yearlyScores.forEach((pt) => {
+            const col = document.createElement("div");
+            col.style.cssText = "flex:1;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;";
+            const val = document.createElement("span");
+            val.textContent = pt.score;
+            val.style.cssText = "font-size:0.8rem;font-weight:700;color:#38bdf8;";
+            const bar = document.createElement("div");
+            const pct = Math.max(8, Math.min(100, pt.score));
+            bar.style.cssText = `width:100%;height:${pct}%;background:linear-gradient(180deg,#38bdf8,#2563eb);border-radius:6px 6px 2px 2px;transition:height 0.3s ease;`;
+            const lbl = document.createElement("span");
+            lbl.textContent = pt.year;
+            lbl.style.cssText = "font-size:0.78rem;color:#94a3b8;";
+            col.appendChild(val);
+            col.appendChild(bar);
+            col.appendChild(lbl);
+            barsWrap.appendChild(col);
+          });
+          chartBox.appendChild(barsWrap);
+          history.appendChild(chartBox);
+        }
+
+        data.forEach(function (item) {
+          const card = document.createElement("div");
+          card.style.cssText =
+            "padding:16px;margin-top:14px;border:1px solid #789de655;border-radius:12px;background:#050d20;";
+
+          const seasonYear = item.assessment_year || new Date(item.created_at).getFullYear();
+          const yearPill = document.createElement("span");
+          yearPill.textContent = `${seasonYear} Season`;
+          yearPill.style.cssText = "display:inline-block;padding:3px 10px;border-radius:999px;background:#1e3a8a66;border:1px solid #38bdf866;color:#38bdf8;font-size:0.75rem;font-weight:700;margin-bottom:8px;";
+
+          const title = document.createElement("h3");
+          title.textContent = `${item.sport} — Score: ${item.talent_score ?? "--"}/100 (${item.verification_status || "Self-Reported"})`;
+
+          const date = document.createElement("p");
+          date.textContent =
+            "Submitted: " +
+            new Date(item.created_at).toLocaleDateString("en-IN") +
+            " | Visibility: " +
+            (item.visibility || "public");
+
+          const results = document.createElement("p");
+          results.style.cssText =
+            "margin-top:10px;line-height:1.9;color:#c5d4ee;";
+
+          const enduranceDisplay =
+            item.sport_specific_metric ??
+            (item.endurance_beep != null ? `Beep Level ${item.endurance_beep}` : "—");
+
+          results.textContent =
+            "100m sprint: " + (item.sprint_100m ?? "—") + " sec" +
+            " | Long jump: " + (item.long_jump ?? "—") + " m" +
+            " | Vertical jump: " + (item.vertical_jump ?? "—") + " cm" +
+            " | Endurance: " + enduranceDisplay;
+
+          card.append(yearPill, title, date, results);
+
+          if (item.sport_specific_metric) {
+            const posLine = document.createElement("p");
+            posLine.style.cssText = "margin:6px 0 0;color:#cbd5e1;font-size:0.86rem;";
+            posLine.textContent = "Position / Metric: " + item.sport_specific_metric;
+            card.appendChild(posLine);
+          }
+          if (item.events_participated) {
+            const evtLine = document.createElement("p");
+            evtLine.style.cssText = "margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;";
+            evtLine.textContent = "Events / Achievements: " + item.events_participated;
+            card.appendChild(evtLine);
+          }
+
+          const actionsRow = document.createElement("div");
+          actionsRow.style.cssText = "margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;";
+
+          if (item.video_url) {
+            const videoLink = document.createElement("a");
+            videoLink.href = item.video_url;
+            videoLink.target = "_blank";
+            videoLink.rel = "noopener noreferrer";
+            videoLink.textContent = "Watch Submitted Video";
+            videoLink.style.cssText = "color:#38bdf8;font-size:0.85rem;text-decoration:underline;";
+            const removeVideoBtn = document.createElement("button");
+            removeVideoBtn.type = "button";
+            removeVideoBtn.textContent = "Remove Video URL";
+            removeVideoBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:1px solid #ef444466;background:#7f1d1d33;color:#fca5a5;cursor:pointer;font-size:0.78rem;";
+            removeVideoBtn.addEventListener("click", async () => {
+              if (!confirm("Remove the submitted video URL from this assessment?")) return;
+              const { error: updErr } = await supabaseClient
+                .from("assessments")
+                .update({ video_url: null })
+                .eq("id", item.id)
+                .eq("user_id", userId);
+              if (updErr) {
+                alert("Could not remove video URL: " + updErr.message);
+                return;
+              }
+              videoLink.remove();
+              removeVideoBtn.remove();
+            });
+            actionsRow.append(videoLink, removeVideoBtn);
+          }
+
+          const deleteAssessBtn = document.createElement("button");
+          deleteAssessBtn.type = "button";
+          deleteAssessBtn.textContent = "Delete Assessment";
+          deleteAssessBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:1px solid #ef444466;background:#7f1d1d33;color:#fca5a5;cursor:pointer;font-size:0.78rem;";
+          deleteAssessBtn.addEventListener("click", async () => {
+            const yr = item.assessment_year || new Date(item.created_at).getFullYear();
+            const sp = item.sport || "Sport";
+            if (!confirm(`Are you sure you want to delete this ${yr} ${sp} assessment? This cannot be undone.`)) return;
+            const { error: delErr } = await supabaseClient
+              .from("assessments")
+              .delete()
+              .eq("id", item.id)
+              .eq("user_id", userId);
+            if (delErr) {
+              alert("Could not delete assessment: " + delErr.message);
+              return;
+            }
+            await loadAssessmentHistory(userId);
+          });
+          actionsRow.appendChild(deleteAssessBtn);
+          card.appendChild(actionsRow);
+
+          history.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Assessment history error:", error);
+        history.textContent =
+          "Unable to load assessment history: " + error.message;
+      }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", signOutUser);
+
+    loadDashboard();
+    (async function loadVerifiedOpportunities() {
+      const list = document.getElementById("verifiedOppsList");
+      if (!list || !supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from("verified_opportunities")
+          .select("id, opportunity_title, organization, status, confirmed_at")
+          .eq("status", "Confirmed")
+          .order("confirmed_at", { ascending: false })
+          .limit(5);
+        if (error) throw error;
+        list.replaceChildren();
+        if (!data || data.length === 0) {
+          list.textContent = "No upcoming verified trials posted yet.";
+          return;
+        }
+        data.forEach((opp) => {
+          const row = document.createElement("div");
+          row.style.cssText = "padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#020617;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;";
+          const left = document.createElement("div");
+          const t = document.createElement("div");
+          t.style.cssText = "font-weight:700;color:#f8fafc;font-size:0.9rem;";
+          t.textContent = opp.opportunity_title;
+          const org = document.createElement("div");
+          org.style.cssText = "color:#94a3b8;font-size:0.8rem;";
+          org.textContent = opp.organization;
+          left.append(t, org);
+
+          const right = document.createElement("span");
+          right.style.cssText = "font-size:0.78rem;color:#38bdf8;font-weight:600;";
+          right.textContent = opp.confirmed_at ? new Date(opp.confirmed_at).toLocaleDateString() : opp.status;
+          row.append(left, right);
+          list.appendChild(row);
+        });
+      } catch (err) {
+        list.textContent = "Unable to load verified opportunities.";
+      }
+    })();
+
+    // Year-Wise Profile & Assessment Upgrade (#2)
+    (function initYearWiseUpgrade() {
+      const toggleBtn = document.getElementById("toggleUpgradeYearBtn");
+      const form = document.getElementById("upgradeYearForm");
+      const statusMsg = document.getElementById("upgStatusMsg");
+      const submitBtn = document.getElementById("upgSubmitBtn");
+      const yearSelect = document.getElementById("upgYear");
+      const sportSelect = document.getElementById("upgSport");
+      const sprintInput = document.getElementById("upgSprint");
+      const longJumpInput = document.getElementById("upgLongJump");
+      const vertJumpInput = document.getElementById("upgVertJump");
+      const enduranceInput = document.getElementById("upgEndurance");
+      const scoreInput = document.getElementById("upgScore");
+      const positionInput = document.getElementById("upgPosition");
+      const eventsInput = document.getElementById("upgEvents");
+      const videoUrlInput = document.getElementById("upgVideoUrl");
+      const visibilitySelect = document.getElementById("upgVisibility");
+      if (!toggleBtn || !form) return;
+
+      function computeTalentScore() {
+        const s = parseFloat(sprintInput.value);
+        const lj = parseFloat(longJumpInput.value);
+        const vj = parseFloat(vertJumpInput.value);
+        const eb = parseFloat(enduranceInput.value);
+        if ([s, lj, vj, eb].some((v) => Number.isNaN(v))) {
+          scoreInput.value = "";
+          return null;
+        }
+        const sprintPts = Math.max(0, Math.min(25, ((18 - s) / (18 - 10)) * 25));
+        const ljPts = Math.max(0, Math.min(25, ((lj - 2.5) / (7.5 - 2.5)) * 25));
+        const vjPts = Math.max(0, Math.min(25, ((vj - 20) / (85 - 20)) * 25));
+        const ebPts = Math.max(0, Math.min(25, ((eb - 3) / (15 - 3)) * 25));
+        const total = Math.round(Math.max(0, Math.min(100, sprintPts + ljPts + vjPts + ebPts)));
+        scoreInput.value = total;
+        return total;
+      }
+
+      [sprintInput, longJumpInput, vertJumpInput, enduranceInput].forEach((el) => {
+        el.addEventListener("input", computeTalentScore);
+      });
+
+      function prefillForYear() {
+        const year = Number(yearSelect.value);
+        const sport = sportSelect.value;
+        const existing = (window.__yearlyAssessments || []).find(
+          (a) =>
+            Number(a.assessment_year || new Date(a.created_at).getFullYear()) === year &&
+            (a.sport || "") === sport
+        );
+        if (existing) {
+          sprintInput.value = existing.sprint_100m ?? "";
+          longJumpInput.value = existing.long_jump ?? "";
+          vertJumpInput.value = existing.vertical_jump ?? "";
+          enduranceInput.value = existing.endurance_beep ?? "";
+          if (positionInput) positionInput.value = existing.sport_specific_metric ?? "";
+          if (eventsInput) eventsInput.value = existing.events_participated ?? "";
+          if (videoUrlInput) videoUrlInput.value = existing.video_url ?? "";
+          if (visibilitySelect) visibilitySelect.value = existing.visibility || "public";
+          computeTalentScore();
+          submitBtn.textContent = `Update ${year} ${sport} Assessment`;
+        } else {
+          sprintInput.value = "";
+          longJumpInput.value = "";
+          vertJumpInput.value = "";
+          enduranceInput.value = "";
+          scoreInput.value = "";
+          if (positionInput) positionInput.value = "";
+          if (eventsInput) eventsInput.value = "";
+          if (videoUrlInput) videoUrlInput.value = "";
+          if (visibilitySelect) visibilitySelect.value = "public";
+          submitBtn.textContent = `Add ${year} ${sport} Assessment`;
+        }
+      }
+
+      yearSelect.addEventListener("change", prefillForYear);
+      sportSelect.addEventListener("change", prefillForYear);
+
+      toggleBtn.addEventListener("click", () => {
+        const opening = form.style.display === "none";
+        form.style.display = opening ? "block" : "none";
+        if (opening) prefillForYear();
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!supabaseClient) return;
+        const computedScore = computeTalentScore();
+        if (computedScore === null) {
+          statusMsg.textContent = "Please enter all 4 physical metrics to auto-calculate your Talent Score.";
+          statusMsg.style.color = "#f87171";
+          return;
+        }
+        statusMsg.textContent = "Saving...";
+        submitBtn.disabled = true;
+
+        try {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          const uid = session?.user?.id;
+          if (!uid) throw new Error("Not authenticated");
+
+          const year = Number(yearSelect.value);
+          const sport = sportSelect.value;
+          const ageVal = document.getElementById("upgAge").value;
+
+          if (ageVal) {
+            await supabaseClient
+              .from("athlete_profiles")
+              .update({ age: Number(ageVal), sports_category: sport, updated_at: new Date().toISOString() })
+              .eq("user_id", uid);
+          }
+
+          const record = {
+            user_id: uid,
+            assessment_year: year,
+            sport,
+            sprint_100m: Number(sprintInput.value),
+            long_jump: Number(longJumpInput.value),
+            vertical_jump: Number(vertJumpInput.value),
+            endurance_beep: Number(enduranceInput.value),
+            sport_specific_metric: positionInput ? positionInput.value.trim() || null : null,
+            events_participated: eventsInput ? eventsInput.value.trim() || null : null,
+            video_url: videoUrlInput ? videoUrlInput.value.trim() || null : null,
+            visibility: visibilitySelect ? visibilitySelect.value : "public",
+            talent_score: computedScore
+          };
+
+          const { error } = await supabaseClient
+            .from("assessments")
+            .upsert(record, { onConflict: "user_id,assessment_year,sport" });
+          if (error) throw error;
+
+          statusMsg.textContent = `Saved ${year} assessment (Score: ${computedScore}/100)! ✓`;
+          statusMsg.style.color = "#4ade80";
+          await loadAssessmentHistory(uid);
+          prefillForYear();
+        } catch (err) {
+          statusMsg.textContent = "Error: " + (err.message || "Could not save");
+          statusMsg.style.color = "#f87171";
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+
+  <!-- Danger Zone: Delete Athlete Account (#5) -->
+  <section style="max-width:1100px;margin:2rem auto 3rem;padding:1.25rem;border:1px solid rgba(239,68,68,0.4);border-radius:14px;background:rgba(127,29,29,0.12);">
+    <h3 style="margin:0 0 0.4rem;color:#fca5a5;font-size:1.05rem;">Danger Zone</h3>
+    <p style="margin:0 0 1rem;color:#cbd5e1;font-size:0.88rem;">
+      Permanently delete your RuralAthlete account, all assessments, uploaded certificates, and login credentials. This action cannot be undone.
+    </p>
+    <button type="button" id="openDeleteAccountModal" style="padding:0.55rem 1.1rem;border-radius:8px;border:1px solid #ef4444;background:#dc2626;color:#fff;font-weight:700;cursor:pointer;">
+      Delete Account
+    </button>
+  </section>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="deleteAccountModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.82);z-index:60;align-items:center;justify-content:center;padding:1rem;">
+    <div style="max-width:420px;width:100%;background:#0f172a;border:1px solid #ef444466;border-radius:14px;padding:1.5rem;color:#f8fafc;">
+      <h3 style="margin:0 0 0.5rem;color:#fca5a5;">Confirm Account Deletion</h3>
+      <p style="margin:0 0 1rem;font-size:0.88rem;color:#cbd5e1;">
+        Type <strong>DELETE</strong> below to permanently erase your account and all associated data.
+      </p>
+      <input type="text" id="deleteConfirmInput" placeholder="Type DELETE" style="width:100%;padding:0.6rem 0.8rem;border-radius:8px;border:1px solid #334155;background:#020617;color:#f8fafc;margin-bottom:1rem;box-sizing:border-box;">
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+        <button type="button" id="cancelDeleteAccount" style="padding:0.5rem 1rem;border-radius:8px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;">Cancel</button>
+        <button type="button" id="confirmDeleteAccount" disabled style="padding:0.5rem 1rem;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:700;cursor:pointer;opacity:0.5;">Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initDeleteAccount() {
+      const openBtn = document.getElementById("openDeleteAccountModal");
+      const modal = document.getElementById("deleteAccountModal");
+      const cancelBtn = document.getElementById("cancelDeleteAccount");
+      const confirmBtn = document.getElementById("confirmDeleteAccount");
+      const input = document.getElementById("deleteConfirmInput");
+      if (!openBtn || !modal) return;
+
+      openBtn.addEventListener("click", () => {
+        input.value = "";
+        confirmBtn.disabled = true;
+        confirmBtn.style.opacity = "0.5";
+        modal.style.display = "flex";
+      });
+
+      cancelBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+
+      input.addEventListener("input", () => {
+        const ok = input.value.trim() === "DELETE";
+        confirmBtn.disabled = !ok;
+        confirmBtn.style.opacity = ok ? "1" : "0.5";
+      });
+
+      confirmBtn.addEventListener("click", async () => {
+        if (input.value.trim() !== "DELETE" || !supabaseClient) return;
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Deleting...";
+        try {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          const uid = session?.user?.id;
+          if (uid) {
+            const { data: certs } = await supabaseClient
+              .from("certificates")
+              .select("file_path")
+              .eq("user_id", uid);
+            const paths = (certs || []).map((c) => c.file_path).filter(Boolean);
+            if (paths.length > 0) {
+              await supabaseClient.storage.from("certificates").remove(paths);
+            }
+          }
+          const { error } = await supabaseClient.rpc("delete_own_athlete_account");
+          if (error) throw error;
+          await supabaseClient.auth.signOut();
+          window.location.replace("login.html");
+        } catch (err) {
+          alert("Account deletion failed: " + (err.message || "Unknown error"));
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = "Permanently Delete";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

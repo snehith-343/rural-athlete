@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scout Dashboard | RuralAthlete</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: #030817;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .floating-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 6%;
+      background: rgba(7, 15, 34, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(138, 186, 255, 0.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #07111b;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-light {
+      color: #38bdf8;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 9px 15px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .nav-login {
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-login:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.72);
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      color: #38bdf8;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .scout-page {
+      min-height: calc(100vh - 70px);
+      padding: 44px 22px 72px;
+      background:
+        radial-gradient(ellipse at top right, #17315b, transparent 50%),
+        #030817;
+    }
+
+    .scout-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .scout-heading {
+      margin-bottom: 30px;
+    }
+
+    .scout-heading h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin: 12px 0;
+    }
+
+    .scout-heading p:last-child {
+      color: #aebbd3;
+      line-height: 1.8;
+    }
+
+    .scout-card {
+      padding: 25px;
+      margin-bottom: 22px;
+      border: 1px solid #8abaff30;
+      border-radius: 16px;
+      background: rgba(9, 20, 44, 0.88);
+    }
+
+    .scout-card h2 {
+      margin-bottom: 12px;
+    }
+
+    .scout-card p {
+      color: #aebbd3;
+      line-height: 1.8;
+    }
+
+    .scout-filter-groups {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .filter-group-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: #050d20;
+      border: 1px solid #789de640;
+    }
+
+    .filter-group-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
+
+    .tick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tick-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(15, 30, 65, 0.72);
+      border: 1px solid #789de645;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tick-option:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .tick-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .tick-option:has(input:checked) {
+      background: rgba(49, 95, 232, 0.28);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .scout-filter-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scout-button {
+      padding: 13px 24px;
+      color: white;
+      background: #315fe8;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .scout-button:hover {
+      background: #254fd1;
+    }
+
+    .scout-button-secondary {
+      padding: 13px 18px;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .results-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: #050d20;
+      border: 1px solid #789de645;
+    }
+
+    .result-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #789de626;
+    }
+
+    .result-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .result-card-subtitle {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .result-card-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .detail-panel {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(15, 30, 65, 0.55);
+      border: 1px solid #789de628;
+    }
+
+    .detail-panel h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+      padding-bottom: 5px;
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: #f1f5f9;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .detail-link {
+      color: #60a5fa;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .detail-link:hover {
+      text-decoration: underline;
+    }
+
+    .cert-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(15, 30, 65, 0.55);
+      border: 1px solid #789de628;
+    }
+
+    .cert-panel h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(5, 13, 32, 0.78);
+      border: 1px solid #789de624;
+      font-size: 0.86rem;
+    }
+
+    .cert-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cert-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .cert-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .scout-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+
+    .scout-stat-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #050d20;
+      border: 1px solid #789de640;
+    }
+
+    .scout-stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .scout-stat-box span {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .table-scroll {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1px solid #789de635;
+      border-radius: 12px;
+      background: #050d20;
+    }
+
+    .scout-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      min-width: 780px;
+    }
+
+    .scout-table th {
+      padding: 13px 14px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      background: rgba(15, 30, 65, 0.7);
+      border-bottom: 1px solid #789de635;
+    }
+
+    .scout-table td {
+      padding: 14px;
+      border-bottom: 1px solid #789de622;
+      color: #e2e8f0;
+      vertical-align: top;
+    }
+
+    .scout-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .scout-table tr:hover td {
+      background: rgba(49, 95, 232, 0.08);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-provisional {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-verified {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-pending {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-muted {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .scout-notice {
+      margin-top: 16px;
+      color: #a8d9ff;
+      line-height: 1.7;
+    }
+
+    .scout-footer {
+      margin-top: 30px;
+    }
+
+    @media (max-width: 820px) {
+      .result-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .scout-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .floating-nav {
+        padding: 14px 18px;
+      }
+      .nav-links a,
+      .nav-login {
+        padding: 8px 12px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="floating-nav" aria-label="Main navigation">
+    <a href="scout-dashboard.html" class="nav-logo">
+      <span class="brand-icon">R</span>
+      <span>RURAL<span class="brand-light">ATHLETE</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="scout-dashboard.html">Scout Dashboard</a>
+      <button type="button" id="scoutLogoutBtn" class="nav-login">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="scout-page" id="scoutMain" style="display: none; visibility: hidden;">
+    <div class="scout-container">
+
+      <header class="scout-heading">
+        <p class="eyebrow">DISCOVER THE NEXT GENERATION</p>
+        <h1>Coach & Scout Dashboard</h1>
+        <p>
+          Discover promising rural sports talent, review athlete performance assessments,
+          and filter candidates across Karnataka by ticking sport, district, and verification status.
+        </p>
+      </header>
+
+      <section class="scout-card">
+        <h2>Welcome, Coach / Scout</h2>
+        <p id="scoutStatus" role="status" aria-live="polite">
+          Verifying your scout session and permissions...
+        </p>
+        <div id="scoutApplicationDetails"></div>
+      </section>
+
+      <section class="scout-card" id="discoverySection">
+        <h2>Discover Athletes & Assessments</h2>
+        <p>
+          Tick the sports, districts, or verification statuses you want to inspect (no typing needed), then click <strong>Search</strong> to view matching student details and assessment details.
+        </p>
+
+        <form id="scoutSearchForm">
+          <div class="scout-filter-groups">
+            <div class="filter-group-box">
+              <div class="filter-group-title">Sport Category</div>
+              <div class="tick-grid" id="sportTickGrid">
+                <label class="tick-option"><input type="checkbox" name="sport" value="Football"><span>Football</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Athletics"><span>Athletics</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Kabaddi"><span>Kabaddi</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Volleyball"><span>Volleyball</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Cricket"><span>Cricket</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Badminton"><span>Badminton</span></label>
+                <label class="tick-option"><input type="checkbox" name="sport" value="Other"><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group-box">
+              <div class="filter-group-title">District</div>
+              <div class="tick-grid" id="districtTickGrid">
+                <label class="tick-option"><input type="checkbox" name="district" value="Dakshina Kannada"><span>Dakshina Kannada</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Udupi"><span>Udupi</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Uttara Kannada"><span>Uttara Kannada</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Shimoga"><span>Shimoga</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Chikkamagaluru"><span>Chikkamagaluru</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Hassan"><span>Hassan</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Kodagu"><span>Kodagu</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Bengaluru Urban"><span>Bengaluru Urban</span></label>
+                <label class="tick-option"><input type="checkbox" name="district" value="Other Karnataka District"><span>Other Karnataka District</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group-box">
+              <div class="filter-group-title">Assessment Performance &amp; Status</div>
+              <div class="tick-grid" id="performanceTickGrid">
+                <label class="tick-option"><input type="checkbox" name="performance" value="top_80"><span>Top Performers (80–100)</span></label>
+                <label class="tick-option"><input type="checkbox" name="performance" value="high_60"><span>High Potential (60–79)</span></label>
+                <label class="tick-option"><input type="checkbox" name="performance" value="dev_under60"><span>Developing (&lt;60)</span></label>
+                <label class="tick-option"><input type="checkbox" name="performance" value="Verified"><span>Verified Assessment</span></label>
+                <label class="tick-option"><input type="checkbox" name="performance" value="Pending Review"><span>Pending Review</span></label>
+                <label class="tick-option"><input type="checkbox" name="performance" value="Self-Reported"><span>Self-Reported</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group-box">
+              <div class="filter-group-title">Uploaded Certificates</div>
+              <div class="tick-grid" id="certificateTickGrid">
+                <label class="tick-option"><input type="checkbox" name="certificate" value="has_cert"><span>Has Uploaded Certificate</span></label>
+                <label class="tick-option"><input type="checkbox" name="certificate" value="Verified"><span>Verified Certificate</span></label>
+                <label class="tick-option"><input type="checkbox" name="certificate" value="Pending"><span>Pending Certificate</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="scout-filter-actions">
+            <button class="scout-button" type="submit" id="searchBtn">
+              🔍 Search
+            </button>
+            <button class="scout-button-secondary" type="button" id="resetFiltersBtn">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <div class="scout-stats" id="scoutStatsBar" style="display: none;">
+          <div class="scout-stat-box">
+            <strong id="statTotalRows">0</strong>
+            <span>Matching Records</span>
+          </div>
+          <div class="scout-stat-box">
+            <strong id="statUniqueAthletes">0</strong>
+            <span>Athletes Represented</span>
+          </div>
+          <div class="scout-stat-box">
+            <strong id="statAvgScore">—</strong>
+            <span>Avg Talent Score</span>
+          </div>
+          <div class="scout-stat-box">
+            <strong id="statVerifiedCount">0</strong>
+            <span>Verified Assessments</span>
+          </div>
+        </div>
+
+        <p class="scout-notice" id="scoutMessage" role="status">
+          Loading athlete assessments...
+        </p>
+
+        <div class="results-list" id="athleteResultsList" style="display: none;"></div>
+      </section>
+
+      <section class="scout-card">
+        <h2>Scout Capabilities</h2>
+        <p>01 — Filter athletes across Karnataka districts and taluks.</p>
+        <p>02 — Review provisional and verified performance assessments.</p>
+        <p>03 — Inspect 100m sprint, jump, endurance, and video trial metrics.</p>
+        <p>04 — Identify high-potential rural athletes for district trials.</p>
+      </section>
+
+      <p class="scout-footer scout-notice">
+        RuralAthlete · Built for the talent of Karnataka
+      </p>
+
+    </div>
+  </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+  const scoutMain = document.getElementById("scoutMain");
+  const scoutStatus = document.getElementById("scoutStatus");
+  const scoutDetails = document.getElementById("scoutApplicationDetails");
+  const scoutMessage = document.getElementById("scoutMessage");
+  const scoutSearchForm = document.getElementById("scoutSearchForm");
+  const sportTickGrid = document.getElementById("sportTickGrid");
+  const districtTickGrid = document.getElementById("districtTickGrid");
+  const performanceTickGrid = document.getElementById("performanceTickGrid");
+  const certificateTickGrid = document.getElementById("certificateTickGrid");
+  const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+  const scoutStatsBar = document.getElementById("scoutStatsBar");
+  const athleteResultsList = document.getElementById("athleteResultsList");
+
+  let allAssessmentRows = [];
+
+  document.getElementById("scoutLogoutBtn").addEventListener("click", signOutUser);
+
+  // Filter and show student + assessment details when Search is clicked
+  scoutSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyFilters();
+  });
+
+  resetFiltersBtn.addEventListener("click", () => {
+    scoutSearchForm.reset();
+    scoutStatsBar.style.display = "none";
+    athleteResultsList.style.display = "none";
+    athleteResultsList.replaceChildren();
+    scoutMessage.textContent =
+      "Filters cleared. Tick your desired options above (or leave unticked for all) and click Search.";
+  });
+
+  async function initScoutDashboard() {
+    // Session & Role Guard: unauthenticated -> login.html, athletes/admins -> their own dashboard
+    if (typeof enforceRoleGuard !== "function") {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const guard = await enforceRoleGuard(["scout"]);
+    if (!guard || guard.role !== "scout") {
+      window.location.replace(typeof getDashboardForRole === "function" ? getDashboardForRole(guard?.role || "athlete") : "athlete-dashboard.html");
+      return;
+    }
+
+    scoutMain.style.display = "block";
+    scoutMain.style.visibility = "visible";
+    const { user, role, profile: ensuredProfile } = guard;
+
+    try {
+      const [{ data: queriedProfile, error }, { data: scoutApp }] = await Promise.all([
+        supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle(),
+        supabaseClient
+          .from("scout_applications")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle()
+      ]);
+
+      if (error) {
+        console.warn("[RuralAthlete] Scout profile query warning:", error.message);
+      }
+
+      const profile = queriedProfile || ensuredProfile || null;
+      const displayName = scoutApp?.scout_name || profile?.full_name || user.user_metadata?.full_name || (user.email ? user.email.split("@")[0] : "Coach / Scout");
+      const appStatus = scoutApp?.status || (role === "scout_pending" ? "pending" : "approved");
+
+      if (role === "scout_pending") {
+        scoutStatus.textContent =
+          `Welcome, ${displayName}. Your scout application is currently pending administrator approval.`;
+        scoutMessage.textContent =
+          "Athlete assessment records will become accessible once your profile role is set to 'scout'.";
+        setFilterControlsDisabled(true);
+      } else {
+        const appNote = appStatus === "pending"
+          ? "Application status: Pending review."
+          : "Authorized Scout.";
+        scoutStatus.textContent =
+          `Welcome, ${displayName} (${profile?.district || user.user_metadata?.district || "Karnataka"}). ${appNote}`;
+        setFilterControlsDisabled(false);
+        await loadAthletesAndAssessments();
+      }
+
+      const metaParts = [
+        `Scout Name: ${displayName}`,
+        `District: ${profile?.district || user.user_metadata?.district || "—"}`,
+        profile?.taluk ? `Taluk: ${profile.taluk}` : null,
+        `Application: ${appStatus.toUpperCase()}`,
+        profile?.created_at ? `Member since: ${new Date(profile.created_at).toLocaleDateString("en-IN")}` : null
+      ].filter(Boolean);
+
+      if (metaParts.length) {
+        const meta = document.createElement("p");
+        meta.style.marginTop = "10px";
+        meta.textContent = metaParts.join(" | ");
+        scoutDetails.replaceChildren(meta);
+      }
+    } catch (error) {
+      console.error("[RuralAthlete] Scout dashboard error:", error);
+      scoutStatus.textContent = "Unable to retrieve scout profile: " + error.message;
+    }
+  }
+
+  function setFilterControlsDisabled(disabled) {
+    scoutSearchForm.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.disabled = disabled;
+    });
+    scoutSearchForm.querySelectorAll("button").forEach((btn) => {
+      btn.disabled = disabled;
+      btn.style.opacity = disabled ? "0.5" : "1";
+    });
+  }
+
+  async function loadAthletesAndAssessments() {
+    scoutMessage.textContent = "Loading athletes and submitted assessments from Supabase...";
+    athleteResultsList.style.display = "none";
+    scoutStatsBar.style.display = "none";
+
+    try {
+      const [assessRes, profilesRes, athleteProfilesRes, certRes] = await Promise.all([
+        supabaseClient
+          .from("assessments")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("role", "athlete"),
+        supabaseClient
+          .from("athlete_profiles")
+          .select("*"),
+        supabaseClient
+          .from("certificates")
+          .select("*")
+          .order("created_at", { ascending: false })
+      ]);
+
+      if (assessRes.error) {
+        console.error("[RuralAthlete] Scout assessments query error:", assessRes.error);
+        throw new Error("Could not load assessments: " + assessRes.error.message);
+      }
+      if (profilesRes.error) {
+        console.error("[RuralAthlete] Scout profiles query error:", profilesRes.error);
+        throw new Error("Could not load athlete profiles: " + profilesRes.error.message);
+      }
+      if (athleteProfilesRes.error) {
+        console.warn("[RuralAthlete] athlete_profiles query warning:", athleteProfilesRes.error.message);
+      }
+      if (certRes.error) {
+        console.warn("[RuralAthlete] certificates query warning:", certRes.error.message);
+      }
+
+      const profilesById = new Map();
+      (profilesRes.data || []).forEach((p) => {
+        profilesById.set(p.id, p);
+      });
+
+      const athleteMetaByUserId = new Map();
+      (athleteProfilesRes.data || []).forEach((ap) => {
+        athleteMetaByUserId.set(ap.user_id, ap);
+      });
+
+      const certificatesByUserId = new Map();
+      (certRes.data || []).forEach((c) => {
+        if (!c.user_id) return;
+        if (!certificatesByUserId.has(c.user_id)) {
+          certificatesByUserId.set(c.user_id, []);
+        }
+        certificatesByUserId.get(c.user_id).push(c);
+      });
+
+      const assessedUserIds = new Set();
+      const rows = (assessRes.data || []).map((a) => {
+        assessedUserIds.add(a.user_id);
+        const prof = profilesById.get(a.user_id);
+        const ap = athleteMetaByUserId.get(a.user_id);
+
+        return {
+          userId: a.user_id,
+          athleteName: ap?.full_name || prof?.full_name || "Athlete",
+          age: ap?.age || null,
+          gender: ap?.gender || null,
+          email: prof?.email || null,
+          phone: ap?.phone || null,
+          village: ap?.village || null,
+          position: ap?.playing_position || null,
+          trainingExperience: ap?.training_experience || null,
+          achievements: ap?.achievements || null,
+          sport: a.sport || ap?.sports_category || "—",
+          district: ap?.district || prof?.district || "—",
+          taluk: ap?.taluk || prof?.taluk || "—",
+          sprint: a.sprint_100m,
+          longJump: a.long_jump,
+          verticalJump: a.vertical_jump,
+          endurance: a.sport_specific_metric || (a.endurance_beep != null ? `Beep ${a.endurance_beep}` : null),
+          videoUrl: a.video_url || null,
+          talentScore: a.talent_score,
+          provisionalScore: a.provisional_score !== false,
+          verificationStatus: a.verification_status || "Self-Reported",
+          createdAt: a.created_at,
+          hasAssessment: true,
+          certificates: certificatesByUserId.get(a.user_id) || []
+        };
+      });
+
+      // Include registered athletes who have not submitted an assessment yet
+      (profilesRes.data || []).forEach((prof) => {
+        if (assessedUserIds.has(prof.id)) return;
+        const ap = athleteMetaByUserId.get(prof.id);
+        rows.push({
+          userId: prof.id,
+          athleteName: ap?.full_name || prof.full_name || "Athlete",
+          age: ap?.age || null,
+          gender: ap?.gender || null,
+          email: prof.email || null,
+          phone: ap?.phone || null,
+          village: ap?.village || null,
+          position: ap?.playing_position || null,
+          trainingExperience: ap?.training_experience || null,
+          achievements: ap?.achievements || null,
+          sport: ap?.sports_category || "Not Assessed",
+          district: ap?.district || prof.district || "—",
+          taluk: ap?.taluk || prof.taluk || "—",
+          sprint: null,
+          longJump: null,
+          verticalJump: null,
+          endurance: null,
+          videoUrl: null,
+          talentScore: null,
+          provisionalScore: true,
+          verificationStatus: "No Assessment",
+          createdAt: null,
+          hasAssessment: false,
+          certificates: certificatesByUserId.get(prof.id) || []
+        });
+      });
+
+      allAssessmentRows = rows;
+      populateDynamicFilterOptions(rows);
+      scoutMessage.textContent =
+        "Tick your desired filters above (or leave unticked to view all) and click Search to see student details and assessment details.";
+    } catch (err) {
+      scoutMessage.textContent = err.message || "Failed to load athletes and assessments.";
+      scoutStatsBar.style.display = "none";
+      athleteResultsList.style.display = "none";
+    }
+  }
+
+  function addTickOption(container, name, value) {
+    const label = document.createElement("label");
+    label.className = "tick-option";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = name;
+    checkbox.value = value;
+    const span = document.createElement("span");
+    span.textContent = value;
+    label.append(checkbox, span);
+    container.appendChild(label);
+  }
+
+  function populateDynamicFilterOptions(rows) {
+    const existingSports = new Set(
+      Array.from(sportTickGrid.querySelectorAll('input[type="checkbox"]')).map((cb) => cb.value.toLowerCase())
+    );
+    const existingDistricts = new Set(
+      Array.from(districtTickGrid.querySelectorAll('input[type="checkbox"]')).map((cb) => cb.value.toLowerCase())
+    );
+
+    rows.forEach((row) => {
+      if (row.sport && row.sport !== "Not Assessed" && row.sport !== "—" && !existingSports.has(row.sport.toLowerCase())) {
+        existingSports.add(row.sport.toLowerCase());
+        addTickOption(sportTickGrid, "sport", row.sport);
+      }
+      if (row.district && row.district !== "—" && !existingDistricts.has(row.district.toLowerCase())) {
+        existingDistricts.add(row.district.toLowerCase());
+        addTickOption(districtTickGrid, "district", row.district);
+      }
+    });
+  }
+
+  function getCheckedValues(container) {
+    return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map((cb) =>
+      cb.value.toLowerCase()
+    );
+  }
+
+  function normalizeSport(sport) {
+    const s = (sport || "").toLowerCase();
+    if (s.startsWith("athletics")) return "athletics";
+    return s;
+  }
+
+  function applyFilters() {
+    const selectedSports = getCheckedValues(sportTickGrid);
+    const selectedDistricts = getCheckedValues(districtTickGrid);
+    const selectedPerf = getCheckedValues(performanceTickGrid);
+    const selectedCerts = getCheckedValues(certificateTickGrid);
+
+    const filtered = allAssessmentRows.filter((row) => {
+      if (selectedSports.length > 0 && !selectedSports.includes(normalizeSport(row.sport))) {
+        return false;
+      }
+      if (selectedDistricts.length > 0 && !selectedDistricts.includes((row.district || "").toLowerCase())) {
+        return false;
+      }
+      if (selectedPerf.length > 0) {
+        const matchesPerf = selectedPerf.some((p) => {
+          if (p === "top_80") return typeof row.talentScore === "number" && row.talentScore >= 80;
+          if (p === "high_60") return typeof row.talentScore === "number" && row.talentScore >= 60 && row.talentScore < 80;
+          if (p === "dev_under60") return typeof row.talentScore === "number" && row.talentScore < 60;
+          return (row.verificationStatus || "").toLowerCase() === p;
+        });
+        if (!matchesPerf) return false;
+      }
+      if (selectedCerts.length > 0) {
+        const certs = row.certificates || [];
+        const matchesCert = selectedCerts.some((c) => {
+          if (c === "has_cert") return certs.length > 0;
+          return certs.some((cert) => (cert.verification_status || "").toLowerCase() === c);
+        });
+        if (!matchesCert) return false;
+      }
+      return true;
+    });
+
+    renderStats(filtered);
+    renderResults(filtered);
+  }
+
+  function renderStats(rows) {
+    scoutStatsBar.style.display = "grid";
+    const assessmentsOnly = rows.filter((r) => r.hasAssessment);
+    const uniqueAthletes = new Set(rows.map((r) => r.userId));
+    const scored = assessmentsOnly.filter((r) => typeof r.talentScore === "number");
+    const avgScore = scored.length
+      ? Math.round(scored.reduce((sum, r) => sum + r.talentScore, 0) / scored.length)
+      : null;
+    const verifiedCount = rows.filter(
+      (r) => String(r.verificationStatus || "").trim().toLowerCase() === "verified"
+    ).length;
+
+    document.getElementById("statTotalRows").textContent = assessmentsOnly.length;
+    document.getElementById("statUniqueAthletes").textContent = uniqueAthletes.size;
+    document.getElementById("statAvgScore").textContent = avgScore !== null ? `${avgScore}/100` : "—";
+    document.getElementById("statVerifiedCount").textContent = verifiedCount;
+  }
+
+  function createDetailRow(labelText, valueNodeOrText) {
+    const item = document.createElement("div");
+    item.className = "detail-item";
+
+    const label = document.createElement("span");
+    label.className = "detail-label";
+    label.textContent = labelText;
+
+    const value = document.createElement("span");
+    value.className = "detail-value";
+    if (valueNodeOrText instanceof Node) {
+      value.appendChild(valueNodeOrText);
+    } else {
+      value.textContent = valueNodeOrText || "—";
+    }
+
+    item.append(label, value);
+    return item;
+  }
+
+  function renderResults(rows) {
+    athleteResultsList.replaceChildren();
+
+    if (!rows.length) {
+      athleteResultsList.style.display = "none";
+      scoutMessage.textContent = allAssessmentRows.length === 0
+        ? "No athlete assessments found in the database yet."
+        : "No students or assessments match the ticked filters.";
+      return;
+    }
+
+    scoutMessage.textContent = `Showing ${rows.length} matching student & assessment record${rows.length === 1 ? "" : "s"}.`;
+    athleteResultsList.style.display = "grid";
+
+    rows.forEach((row) => {
+      const card = document.createElement("article");
+      card.className = "result-card";
+
+      // Header: Student Name + Badges
+      const header = document.createElement("div");
+      header.className = "result-card-header";
+
+      const titleWrap = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "result-card-title";
+      title.textContent = row.athleteName;
+
+      const subtitle = document.createElement("div");
+      subtitle.className = "result-card-subtitle";
+      subtitle.textContent = [
+        row.sport,
+        row.taluk !== "—" ? `${row.taluk}, ${row.district}` : row.district
+      ].filter(Boolean).join(" • ");
+      titleWrap.append(title, subtitle);
+
+      const badges = document.createElement("div");
+      badges.className = "result-card-badges";
+
+      if (row.talentScore != null) {
+        const scoreBadge = document.createElement("span");
+        scoreBadge.className = row.provisionalScore ? "pill pill-provisional" : "pill pill-verified";
+        scoreBadge.textContent = `Score: ${row.talentScore}/100 (${row.provisionalScore ? "Provisional" : "Official"})`;
+        badges.appendChild(scoreBadge);
+      }
+
+      const statusBadge = document.createElement("span");
+      if (row.verificationStatus === "Verified") {
+        statusBadge.className = "pill pill-verified";
+      } else if (row.verificationStatus === "Pending Review") {
+        statusBadge.className = "pill pill-pending";
+      } else if (row.verificationStatus === "No Assessment") {
+        statusBadge.className = "pill pill-muted";
+      } else {
+        statusBadge.className = "pill pill-provisional";
+      }
+      statusBadge.textContent = row.verificationStatus;
+      badges.appendChild(statusBadge);
+
+      const certPathOrUrl = row.certificatePath || row.certificateUrl || row.certificate_url;
+      if (certPathOrUrl) {
+        const viewCertBtn = document.createElement("button");
+        viewCertBtn.type = "button";
+        viewCertBtn.className = "pill";
+        viewCertBtn.style.cssText = "cursor:pointer;border:1px solid #38bdf866;background:#0f172a;color:#38bdf8;";
+        viewCertBtn.textContent = "View Certificate";
+        viewCertBtn.addEventListener("click", async () => {
+          try {
+            let targetUrl = certPathOrUrl;
+            if (!/^https?:\/\//i.test(certPathOrUrl) && supabaseClient) {
+              const { data: signedData, error: signedErr } = await supabaseClient.storage
+                .from("certificates")
+                .createSignedUrl(certPathOrUrl.replace(/^certificates\//, ""), 120);
+              if (!signedErr && signedData?.signedUrl) {
+                targetUrl = signedData.signedUrl;
+              }
+            }
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+          } catch (err) {
+            console.error("Certificate preview error:", err);
+            alert("Could not open certificate preview.");
+          }
+        });
+        badges.appendChild(viewCertBtn);
+      }
+
+      header.append(titleWrap, badges);
+
+      // Two-column Detail Grid: Student Details + Assessment Details
+      const detailGrid = document.createElement("div");
+      detailGrid.className = "result-detail-grid";
+
+      // Left Panel: Student Details
+      const studentPanel = document.createElement("div");
+      studentPanel.className = "detail-panel";
+      const studentHeading = document.createElement("h3");
+      studentHeading.textContent = "Student Details";
+      const studentList = document.createElement("div");
+      studentList.className = "detail-list";
+
+      const locationParts = [row.village, row.taluk !== "—" ? row.taluk : null, row.district !== "—" ? row.district : null].filter(Boolean);
+
+      let phoneNode = "—";
+      if (row.phone) {
+        const telLink = document.createElement("a");
+        telLink.href = `tel:${row.phone}`;
+        telLink.className = "detail-link";
+        telLink.textContent = row.phone;
+        phoneNode = telLink;
+      }
+
+      let emailNode = "—";
+      if (row.email) {
+        const mailLink = document.createElement("a");
+        mailLink.href = `mailto:${row.email}`;
+        mailLink.className = "detail-link";
+        mailLink.textContent = row.email;
+        emailNode = mailLink;
+      }
+
+      studentList.append(
+        createDetailRow("Full Name", row.athleteName),
+        createDetailRow("Age / Gender", [row.age ? `${row.age} yrs` : null, row.gender].filter(Boolean).join(" • ") || "—"),
+        createDetailRow("Location", locationParts.join(", ") || "—"),
+        createDetailRow("Playing Position", row.position || "—"),
+        createDetailRow("Training Exp.", row.trainingExperience || "—"),
+        createDetailRow("Achievements", row.achievements || "—"),
+        createDetailRow("Phone", phoneNode),
+        createDetailRow("Email", emailNode)
+      );
+      studentPanel.append(studentHeading, studentList);
+
+      // Right Panel: Assessment Details
+      const assessPanel = document.createElement("div");
+      assessPanel.className = "detail-panel";
+      const assessHeading = document.createElement("h3");
+      assessHeading.textContent = "Assessment Details";
+      const assessList = document.createElement("div");
+      assessList.className = "detail-list";
+
+      if (!row.hasAssessment) {
+        assessList.append(
+          createDetailRow("Sport", row.sport),
+          createDetailRow("Status", "No assessment submitted yet"),
+          createDetailRow("Submitted", "—")
+        );
+      } else {
+        let videoNode = "—";
+        if (row.videoUrl && /^https?:\/\//i.test(row.videoUrl)) {
+          const link = document.createElement("a");
+          link.href = row.videoUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.cssText = "color: #60a5fa; font-weight: 700; text-decoration: none;";
+          link.textContent = "Watch Trial Video ↗";
+          videoNode = link;
+        }
+
+        assessList.append(
+          createDetailRow("Sport", row.sport),
+          createDetailRow("100m Sprint", row.sprint != null ? `${row.sprint} s` : "—"),
+          createDetailRow("Long Jump", row.longJump != null ? `${row.longJump} m` : "—"),
+          createDetailRow("Vertical Jump", row.verticalJump != null ? `${row.verticalJump} cm` : "—"),
+          createDetailRow("Endurance / Metric", row.endurance || "—"),
+          createDetailRow("Talent Score", row.talentScore != null ? `${row.talentScore}/100` : "—"),
+          createDetailRow("Submitted", row.createdAt ? new Date(row.createdAt).toLocaleDateString("en-IN") : "—"),
+          createDetailRow("Trial Video", videoNode)
+        );
+      }
+      assessPanel.append(assessHeading, assessList);
+
+      detailGrid.append(studentPanel, assessPanel);
+
+      // Uploaded Certificates Section (Viewable & Downloadable)
+      const certPanel = document.createElement("div");
+      certPanel.className = "cert-panel";
+      const certHeading = document.createElement("h3");
+      certHeading.textContent = "Uploaded Certificates";
+      certPanel.appendChild(certHeading);
+
+      const certs = row.certificates || [];
+      if (!certs.length) {
+        const emptyCert = document.createElement("div");
+        emptyCert.style.cssText = "font-size: 0.85rem; color: #94a3b8;";
+        emptyCert.textContent = "No certificates uploaded yet.";
+        certPanel.appendChild(emptyCert);
+      } else {
+        const certList = document.createElement("div");
+        certList.className = "cert-list";
+
+        certs.forEach((cert) => {
+          const certItem = document.createElement("div");
+          certItem.className = "cert-item";
+
+          const certInfo = document.createElement("div");
+          const certTitle = document.createElement("strong");
+          certTitle.style.color = "#ffffff";
+          certTitle.textContent = cert.award_title || cert.file_name || "Certificate";
+          const certMeta = document.createElement("div");
+          certMeta.style.cssText = "font-size: 0.78rem; color: #94a3b8; margin-top: 2px;";
+          certMeta.textContent = [
+            cert.tournament_name,
+            cert.sports_category,
+            cert.verification_status ? `Status: ${cert.verification_status}` : null
+          ].filter(Boolean).join(" • ");
+          certInfo.append(certTitle, certMeta);
+
+          const certActions = document.createElement("div");
+          certActions.className = "cert-actions";
+
+          let fileUrl = null;
+          if (cert.file_path) {
+            if (/^https?:\/\//i.test(cert.file_path)) {
+              fileUrl = cert.file_path;
+            } else if (supabaseClient?.storage) {
+              const { data: pubData } = supabaseClient.storage.from("certificates").getPublicUrl(cert.file_path);
+              fileUrl = pubData?.publicUrl || null;
+            }
+          }
+
+          if (fileUrl) {
+            const viewBtn = document.createElement("a");
+            viewBtn.href = fileUrl;
+            viewBtn.target = "_blank";
+            viewBtn.rel = "noopener noreferrer";
+            viewBtn.className = "cert-btn";
+            viewBtn.textContent = "View ↗";
+
+            const dlBtn = document.createElement("a");
+            dlBtn.href = fileUrl;
+            dlBtn.download = cert.file_name || "certificate";
+            dlBtn.target = "_blank";
+            dlBtn.rel = "noopener noreferrer";
+            dlBtn.className = "cert-btn";
+            dlBtn.textContent = "Download ↓";
+
+            certActions.append(viewBtn, dlBtn);
+          } else {
+            const noFile = document.createElement("span");
+            noFile.style.cssText = "font-size: 0.78rem; color: #64748b;";
+            noFile.textContent = cert.file_name || "File recorded";
+            certActions.appendChild(noFile);
+          }
+
+          certItem.append(certInfo, certActions);
+          certList.appendChild(certItem);
+        });
+
+        certPanel.appendChild(certList);
+      }
+
+      card.append(header, detailGrid, certPanel);
+      athleteResultsList.appendChild(card);
+    });
+  }
+
+  initScoutDashboard();
+</script>
+
+</body>
+</html>

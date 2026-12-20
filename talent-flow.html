@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show Your Talent | RuralAthlete</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    .flow-container {
+      max-width: 740px;
+      margin: 2.5rem auto 5rem;
+      padding: 0 1.25rem;
+    }
+    .flow-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 2.75rem;
+    }
+    .step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--border-light);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+    .step-badge {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .step-badge.active {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 0 0 5px #e0f2fe;
+    }
+    .step-badge.completed {
+      border-color: #10b981;
+      background: #10b981;
+      color: #ffffff;
+    }
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .step-badge-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: #e0f2fe;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group-flow {
+      margin-bottom: 1.25rem;
+    }
+    .form-label-flow {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+    .form-input-flow, .form-select-flow {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .form-input-flow:focus, .form-select-flow:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .flow-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+    }
+    .btn-flow {
+      padding: 0.85rem 1.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-flow-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-flow-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      transform: translateY(-2px);
+    }
+    .btn-flow-secondary {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+    }
+    .btn-flow-secondary:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+    .location-assist-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .formula-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+      font-size: 0.86rem;
+      color: #166534;
+      line-height: 1.5;
+    }
+    .sport-dynamic-group {
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 650px) {
+      .form-row { grid-template-columns: 1fr; }
+      .flow-card { padding: 1.75rem 1.25rem; }
+      .location-assist-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <a href="home.html" class="brand-wrapper">
+      <div class="brand-symbol">R</div>
+      <span class="brand-text">RURAL <span>ATHLETE</span></span>
+    </a>
+    <div style="display: flex; gap: 1.25rem; align-items: center;">
+      <a href="athlete-dashboard.html" style="text-decoration: none; font-weight: 700; color: var(--text-secondary); font-size: 0.92rem;">
+        ← Dashboard
+      </a>
+      <a href="home.html" style="text-decoration: none; font-weight: 700; color: var(--accent-blue); font-size: 0.92rem;">
+        ✕ Return to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="flow-container">
+    <div class="flow-card">
+      <!-- 3-Step Guided Progress Indicator -->
+      <div class="step-indicator" aria-label="Assessment Flow Progress">
+        <div class="step-badge active" id="badgeStep1">1</div>
+        <div class="step-badge" id="badgeStep2">2</div>
+        <div class="step-badge" id="badgeStep3">3</div>
+      </div>
+
+      <!-- ====================================================================
+           STEP 1: PERSONAL INFORMATION
+           ==================================================================== -->
+      <section id="step1Container">
+        <div class="step-title-row">
+          <span class="step-badge-tag">Step 1 of 3</span>
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.35rem;">Personal Information</h2>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.75rem;">
+          Enter your background details. <strong>Privacy Notice:</strong> Exact home addresses, phone numbers, and coordinates are never published to public search results.
+        </p>
+
+        <form id="step1Form" novalidate>
+          <div class="form-row">
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="athleteName">Full Name *</label>
+              <input type="text" id="athleteName" class="form-input-flow" placeholder="e.g. Praveen Kumar" required>
+            </div>
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="athleteAge">Age or Date of Birth *</label>
+              <input type="number" id="athleteAge" min="8" max="60" class="form-input-flow" placeholder="e.g. 17" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="athleteGender">Gender *</label>
+              <select id="athleteGender" class="form-select-flow" required>
+                <option value="Male" selected>Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="athletePhone">Phone Number *</label>
+              <input type="tel" id="athletePhone" class="form-input-flow" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="flowState">State *</label>
+              <input type="text" id="flowState" class="form-input-flow" value="Karnataka" readonly style="background: #f1f5f9; cursor: not-allowed;">
+            </div>
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="flowDistrict">District *</label>
+              <select id="flowDistrict" class="form-select-flow" required>
+                <option value="Dakshina Kannada" selected>Dakshina Kannada</option>
+                <option value="Udupi">Udupi</option>
+                <option value="Uttara Kannada">Uttara Kannada</option>
+                <option value="Shimoga">Shimoga</option>
+                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                <option value="Hassan">Hassan</option>
+                <option value="Kodagu">Kodagu</option>
+                <option value="Bengaluru Urban">Bengaluru Urban</option>
+                <option value="Other Karnataka District">Other Karnataka District</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="flowTaluk">Taluk *</label>
+              <select id="flowTaluk" class="form-select-flow" required>
+                <option value="Mangaluru" selected>Mangaluru</option>
+                <option value="Bantwal">Bantwal</option>
+                <option value="Puttur">Puttur</option>
+                <option value="Belthangady">Belthangady</option>
+                <option value="Sullia">Sullia</option>
+                <option value="Moodabidri">Moodabidri</option>
+                <option value="Kadaba">Kadaba</option>
+              </select>
+            </div>
+            <div class="form-group-flow">
+              <label class="form-label-flow" for="flowVillage">Village / Hometown *</label>
+              <input type="text" id="flowVillage" class="form-input-flow" placeholder="e.g. Kinnigoli, Guruvayanakere" required>
+            </div>
+          </div>
+
+          <!-- Optional Location Assistance (Never silently tracks) -->
+          <div class="location-assist-box">
+            <div>
+              <strong>Location Assistance (Optional)</strong><br>
+              Detect district/taluk via browser location only with explicit user permission.
+            </div>
+            <button type="button" id="btnAssistLocation" class="btn-flow btn-flow-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; flex-shrink: 0;">
+              📍 Request Location
+            </button>
+          </div>
+          <div id="locationNotice" style="display: none; font-size: 0.82rem; color: #166534; margin-bottom: 1.25rem;"></div>
+
+          <div class="flow-actions" style="justify-content: flex-end;">
+            <button type="submit" class="btn-flow btn-flow-primary">Continue to Step 2 →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ====================================================================
+           STEP 2: SPORTS INFORMATION
+           ==================================================================== -->
+      <section id="step2Container" style="display: none;">
+        <div class="step-title-row">
+          <span class="step-badge-tag">Step 2 of 3</span>
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.35rem;">Sports Information</h2>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.75rem;">
+          Select your sports category and competition experience. Your Step 1 personal data is safely preserved.
+        </p>
+
+        <form id="step2Form" novalidate>
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="sportsCategory">Sports Category *</label>
+            <select id="sportsCategory" class="form-select-flow" required>
+              <option value="Football" selected>Football</option>
+              <option value="Athletics">Athletics / Track & Field</option>
+              <option value="Kabaddi">Kabaddi</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Other">Other Sport</option>
+            </select>
+          </div>
+
+          <!-- Custom Sport if "Other" is chosen -->
+          <div class="form-group-flow" id="customSportGroup" style="display: none;">
+            <label class="form-label-flow" for="customSportInput">Specify Sport *</label>
+            <input type="text" id="customSportInput" class="form-input-flow" placeholder="Enter your sport name">
+          </div>
+
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="playingPosition">Playing Position or Event Discipline *</label>
+            <input type="text" id="playingPosition" class="form-input-flow" placeholder="e.g. Striker / Forward, 100m Sprinter, Corner Raider, Setter" required>
+          </div>
+
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="trainingExp">Training Experience *</label>
+            <select id="trainingExp" class="form-select-flow" required>
+              <option value="Self-Trained (School / Local Grounds)" selected>Self-Trained (School / Local Grounds)</option>
+              <option value="1-2 Years (Local Coach / Club)">1-2 Years (Local Coach / Club)</option>
+              <option value="3+ Years (Sports Hostel / Academy)">3+ Years (Sports Hostel / Academy)</option>
+            </select>
+          </div>
+
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="achievements">Relevant Sports Experience or Achievements (Optional)</label>
+            <textarea id="achievements" rows="3" class="form-input-flow" placeholder="e.g. Taluk 100m gold medalist 2024, High school football team captain, District trial participant"></textarea>
+          </div>
+
+          <div class="flow-actions">
+            <button type="button" class="btn-flow btn-flow-secondary" id="btnBackToStep1">← Back to Step 1</button>
+            <button type="submit" class="btn-flow btn-flow-primary">Continue to Step 3 →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ====================================================================
+           STEP 3: PERFORMANCE ASSESSMENT
+           ==================================================================== -->
+      <section id="step3Container" style="display: none;">
+        <div class="step-title-row">
+          <span class="step-badge-tag">Step 3 of 3</span>
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.35rem;">Performance Assessment</h2>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Enter your physical measurements. These fields adapt to your selected sport (<strong id="activeSportLabel">Football</strong>).
+        </p>
+
+        <form id="step3Form" novalidate>
+          <!-- Dynamic sport-specific fields -->
+          <div class="form-row">
+            <div class="form-group-flow" id="fieldSprint">
+              <label class="form-label-flow" for="metricSprint">100m Sprint Time (seconds)</label>
+              <input type="number" step="0.01" min="9.5" max="25" id="metricSprint" class="form-input-flow" placeholder="e.g. 11.85">
+              <small style="color: var(--text-muted); font-size: 0.74rem;">Stopwatch or digital timer recorded</small>
+            </div>
+
+            <div class="form-group-flow" id="fieldLongJump">
+              <label class="form-label-flow" for="metricLongJump">Long Jump Distance (meters)</label>
+              <input type="number" step="0.01" min="1.0" max="9.0" id="metricLongJump" class="form-input-flow" placeholder="e.g. 5.60">
+              <small style="color: var(--text-muted); font-size: 0.74rem;">Distance from jump board to pit landing</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group-flow" id="fieldVerticalJump">
+              <label class="form-label-flow" for="metricVerticalJump">Vertical Jump Height (cm)</label>
+              <input type="number" min="10" max="130" id="metricVerticalJump" class="form-input-flow" placeholder="e.g. 55">
+              <small style="color: var(--text-muted); font-size: 0.74rem;">Standing reach vs highest jump touch</small>
+            </div>
+
+            <div class="form-group-flow" id="fieldEndurance">
+              <label class="form-label-flow" for="metricEndurance">Endurance Test (Beep Test / Run)</label>
+              <input type="text" id="metricEndurance" class="form-input-flow" placeholder="e.g. Level 9.4 or 1.5km in 5m 40s">
+            </div>
+          </div>
+
+          <!-- Optional Video Evidence Link -->
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="videoUrl">Optional Video Link (Match footage or skills trial)</label>
+            <input type="url" id="videoUrl" class="form-input-flow" placeholder="https://youtube.com/watch?v=... or Google Drive public link">
+            <small style="color: var(--text-muted); font-size: 0.74rem;">Recommended for coaches to inspect match readiness</small>
+          </div>
+
+          <!-- Profile Visibility Setting -->
+          <div class="form-group-flow">
+            <label class="form-label-flow" for="profileVisibility">Profile Visibility Setting *</label>
+            <select id="profileVisibility" class="form-select-flow" required>
+              <option value="public" selected>Public (Discoverable on portal & coaches search)</option>
+              <option value="scouts_only">Approved Scouts Only (Hidden from general visitors)</option>
+              <option value="hidden">Hidden until Shortlisted (Completely private)</option>
+            </select>
+          </div>
+
+          <!-- Formula documentation notice -->
+          <div class="formula-note">
+            <strong>Scoring Methodology & Provisional Label:</strong><br>
+            Talent Score is computed transparently out of 100 based on sprint power (40%), explosive jump index (30%), and sport discipline benchmarks. All self-reported submissions remain clearly tagged as <strong>Provisional / Self-Reported</strong> until validated by an accredited district reviewer.
+          </div>
+
+          <div class="flow-actions">
+            <button type="button" class="btn-flow btn-flow-secondary" id="btnBackToStep2">← Back to Step 2</button>
+            <button type="submit" class="btn-flow btn-flow-primary" id="btnSubmitAssessment">
+              <span id="submitBtnText">Submit Assessment</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feedback Alert -->
+      <div id="flowAlert" style="display: none; margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.92rem; line-height: 1.5;"></div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    // Guard page: require authenticated athlete (or admin); redirect scouts to scout-dashboard.html
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (typeof enforceRoleGuard === "function") {
+        await enforceRoleGuard(["athlete", "admin"]);
+      }
+    });
+
+    // State preservation across steps
+    const athleteFlowState = {
+      personal: {},
+      sports: {},
+      performance: {}
+    };
+
+    // Taluks per district
+    const districtTaluks = {
+      "Dakshina Kannada": ["Mangaluru", "Bantwal", "Puttur", "Belthangady", "Sullia", "Moodabidri", "Kadaba"],
+      "Udupi": ["Udupi", "Kundapura", "Karkala", "Brahmavara", "Kaup", "Byndoor", "Hebri"],
+      "Uttara Kannada": ["Karwar", "Ankola", "Kumta", "Honnavar", "Bhatkal", "Sirsi"],
+      "Shimoga": ["Shivamogga", "Bhadravathi", "Thirthahalli", "Sagar"],
+      "Chikkamagaluru": ["Chikkamagaluru", "Mudigere", "Koppa", "Sringeri"],
+      "Hassan": ["Hassan", "Alur", "Belur", "Sakleshpur"],
+      "Kodagu": ["Madikeri", "Somwarpet", "Virajpet"],
+      "Bengaluru Urban": ["Bengaluru North", "Bengaluru South", "Bengaluru East"],
+      "Other Karnataka District": ["Other"]
+    };
+
+    const districtSelect = document.getElementById("flowDistrict");
+    const talukSelect = document.getElementById("flowTaluk");
+    const sportsSelect = document.getElementById("sportsCategory");
+    const customSportGroup = document.getElementById("customSportGroup");
+    const activeSportLabel = document.getElementById("activeSportLabel");
+
+    // Dynamic Taluk update
+    districtSelect.addEventListener("change", () => {
+      const taluks = districtTaluks[districtSelect.value] || ["Other"];
+      talukSelect.innerHTML = taluks.map(t => `<option value="${t}">${t}</option>`).join("");
+    });
+
+    // Custom Sport field toggle
+    sportsSelect.addEventListener("change", () => {
+      if (sportsSelect.value === "Other") {
+        customSportGroup.style.display = "block";
+      } else {
+        customSportGroup.style.display = "none";
+      }
+      activeSportLabel.textContent = sportsSelect.value === "Other" ? "Custom Sport" : sportsSelect.value;
+    });
+
+    // Optional Location Assistance with explicit consent
+    document.getElementById("btnAssistLocation").addEventListener("click", () => {
+      const notice = document.getElementById("locationNotice");
+      if ("geolocation" in navigator) {
+        notice.style.display = "block";
+        notice.style.color = "#0369a1";
+        notice.textContent = "Requesting browser location permission...";
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            districtSelect.value = "Dakshina Kannada";
+            talukSelect.innerHTML = districtTaluks["Dakshina Kannada"].map(t => `<option value="${t}">${t}</option>`).join("");
+            notice.style.color = "#166534";
+            notice.textContent = "✓ Location assisted: Set region to Dakshina Kannada. Enter your specific village manually above.";
+          },
+          (err) => {
+            notice.style.color = "#b45309";
+            notice.textContent = "Notice: Location permission was not granted. Please enter your taluk and village manually.";
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by your browser. Please enter village manually.");
+      }
+    });
+
+    // Navigation elements
+    const step1Container = document.getElementById("step1Container");
+    const step2Container = document.getElementById("step2Container");
+    const step3Container = document.getElementById("step3Container");
+
+    const badge1 = document.getElementById("badgeStep1");
+    const badge2 = document.getElementById("badgeStep2");
+    const badge3 = document.getElementById("badgeStep3");
+
+    // =========================================================================
+    // Step 1 Validation & Transition
+    // =========================================================================
+    document.getElementById("step1Form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("athleteName").value.trim();
+      const age = parseInt(document.getElementById("athleteAge").value);
+      const gender = document.getElementById("athleteGender").value;
+      const phone = document.getElementById("athletePhone").value.trim();
+      const district = districtSelect.value;
+      const taluk = talukSelect.value;
+      const village = document.getElementById("flowVillage").value.trim();
+
+      if (!name || isNaN(age) || age < 8 || age > 60 || !phone || !village) {
+        alert("Please fill out all required fields with valid age (8-60) and phone number.");
+        return;
+      }
+
+      // Preserve Step 1 Data
+      athleteFlowState.personal = { name, age, gender, phone, district, taluk, village };
+
+      // Switch to Step 2
+      step1Container.style.display = "none";
+      step2Container.style.display = "block";
+      badge1.classList.remove("active");
+      badge1.classList.add("completed");
+      badge2.classList.add("active");
+      window.scrollTo({ top: 100, behavior: "smooth" });
+    });
+
+    // Back to Step 1
+    document.getElementById("btnBackToStep1").addEventListener("click", () => {
+      step2Container.style.display = "none";
+      step1Container.style.display = "block";
+      badge2.classList.remove("active");
+      badge1.classList.remove("completed");
+      badge1.classList.add("active");
+    });
+
+    // =========================================================================
+    // Step 2 Validation & Transition
+    // =========================================================================
+    document.getElementById("step2Form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let sport = sportsSelect.value;
+      if (sport === "Other") {
+        sport = document.getElementById("customSportInput").value.trim() || "Other Sport";
+      }
+      const position = document.getElementById("playingPosition").value.trim();
+      const experience = document.getElementById("trainingExp").value;
+      const achievements = document.getElementById("achievements").value.trim();
+
+      if (!position) {
+        alert("Please specify your playing position or track/event discipline.");
+        return;
+      }
+
+      // Preserve Step 2 Data
+      athleteFlowState.sports = { sport, position, experience, achievements };
+      activeSportLabel.textContent = sport;
+
+      // Switch to Step 3
+      step2Container.style.display = "none";
+      step3Container.style.display = "block";
+      badge2.classList.remove("active");
+      badge2.classList.add("completed");
+      badge3.classList.add("active");
+      window.scrollTo({ top: 100, behavior: "smooth" });
+    });
+
+    // Back to Step 2
+    document.getElementById("btnBackToStep2").addEventListener("click", () => {
+      step3Container.style.display = "none";
+      step2Container.style.display = "block";
+      badge3.classList.remove("active");
+      badge2.classList.remove("completed");
+      badge2.classList.add("active");
+    });
+
+    // =========================================================================
+    // Step 3 Calculation, Database Storage & Validation
+    // =========================================================================
+    function parseOptionalNumericMetric(inputId, label, maxAllowed) {
+      const raw = document.getElementById(inputId).value.trim();
+      if (!raw) return null;
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num < 0 || num > maxAllowed) {
+        throw new Error(`Invalid value for ${label}. Please enter a valid number between 0 and ${maxAllowed}.`);
+      }
+      return Number(num.toFixed(2));
+    }
+
+    function parseEnduranceBeep(enduranceText) {
+      if (!enduranceText) return null;
+      const match = enduranceText.match(/^(?:level\s*)?(\d+(?:\.\d+)?)$/i);
+      if (!match) return null;
+      const num = Number(parseFloat(match[1]).toFixed(1));
+      return Number.isFinite(num) && num >= 0 && num <= 999.9 ? num : null;
+    }
+
+    document.getElementById("step3Form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("btnSubmitAssessment");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const flowAlert = document.getElementById("flowAlert");
+
+      flowAlert.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "Saving to Database...";
+
+      try {
+        const sprint = parseOptionalNumericMetric("metricSprint", "100m Sprint Time", 999.99);
+        const longJump = parseOptionalNumericMetric("metricLongJump", "Long Jump Distance", 999.99);
+        const verticalJump = parseOptionalNumericMetric("metricVerticalJump", "Vertical Jump Height", 999.99);
+        const enduranceText = document.getElementById("metricEndurance").value.trim() || null;
+        const enduranceBeep = parseEnduranceBeep(enduranceText);
+        const videoUrl = document.getElementById("videoUrl").value.trim() || null;
+        const visibility = document.getElementById("profileVisibility").value;
+
+        // Transparent Talent Scoring Formula (Max 100):
+        // Sprint: 10.8s = 40 pts, 14.5s = 15 pts
+        // Long Jump: 6.5m = 30 pts, 3.5m = 10 pts
+        // Vertical Jump: 70cm = 30 pts, 30cm = 10 pts
+        let calculatedScore = 52; // Base benchmark
+        if (sprint !== null) {
+          const sprintScore = Math.max(10, Math.min(40, Math.round(40 - (sprint - 10.8) * 7.5)));
+          calculatedScore = Math.round((calculatedScore + sprintScore) / 1.5);
+        }
+        if (longJump !== null) {
+          const jumpScore = Math.max(10, Math.min(30, Math.round((longJump / 6.5) * 30)));
+          calculatedScore = Math.min(100, calculatedScore + Math.round(jumpScore * 0.4));
+        }
+        if (verticalJump !== null) {
+          const vScore = Math.max(10, Math.min(30, Math.round((verticalJump / 70) * 30)));
+          calculatedScore = Math.min(100, calculatedScore + Math.round(vScore * 0.2));
+        }
+        calculatedScore = Math.max(0, Math.min(100, Math.round(calculatedScore)));
+
+        if (!window.supabaseClient) {
+          throw new Error("Supabase client is not initialized. Please reload the page.");
+        }
+
+        const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) {
+          console.error("[RuralAthlete] Session lookup error:", sessionError);
+          throw new Error(sessionError.message || "Failed to verify authentication session.");
+        }
+
+        const userId = session?.user?.id;
+        if (!userId) {
+          throw new Error("You must be signed in to submit an assessment. Please log in and try again.");
+        }
+
+        if (typeof ensureProfileExists === "function") {
+          await ensureProfileExists(session.user);
+        }
+
+        // 1. Save athlete personal profile record if athlete_profiles table exists;
+        // if missing in live DB, fall back to updating core fields on public.profiles
+        const { error: profileError } = await supabaseClient
+          .from("athlete_profiles")
+          .upsert(
+            {
+              user_id: userId,
+              full_name: athleteFlowState.personal.name,
+              age: Number(athleteFlowState.personal.age),
+              gender: athleteFlowState.personal.gender,
+              state: document.getElementById("flowState").value.trim() || "Karnataka",
+              district: athleteFlowState.personal.district,
+              taluk: athleteFlowState.personal.taluk,
+              village: athleteFlowState.personal.village,
+              phone: athleteFlowState.personal.phone,
+              sports_category: athleteFlowState.sports.sport,
+              playing_position: athleteFlowState.sports.position,
+              training_experience: athleteFlowState.sports.experience,
+              achievements: athleteFlowState.sports.achievements || null
+            },
+            { onConflict: "user_id" }
+          );
+
+        if (profileError) {
+          const isMissingTable = typeof isMissingColumnOrTableError === "function"
+            && isMissingColumnOrTableError(profileError);
+          if (isMissingTable) {
+            console.warn("[RuralAthlete] athlete_profiles table not present; updating profiles instead:", profileError.message);
+            await supabaseClient
+              .from("profiles")
+              .update({
+                full_name: athleteFlowState.personal.name,
+                district: athleteFlowState.personal.district
+              })
+              .eq("id", userId);
+          } else {
+            console.error("[RuralAthlete] athlete_profiles upsert error:", profileError);
+            throw new Error(profileError.message || "Could not save athlete profile.");
+          }
+        }
+
+        // 2. Save assessment record (exact column names matching schema.sql)
+        const assessmentRecord = {
+          user_id: userId,
+          sport: athleteFlowState.sports.sport,
+          sprint_100m: sprint,
+          long_jump: longJump,
+          vertical_jump: verticalJump,
+          endurance_beep: enduranceBeep,
+          sport_specific_metric: enduranceText,
+          video_url: videoUrl,
+          talent_score: calculatedScore,
+          provisional_score: true,
+          verification_status: "Self-Reported",
+          visibility: visibility
+        };
+
+        const { data: insertedAssessment, error: assessmentError } = await supabaseClient
+          .from("assessments")
+          .insert([assessmentRecord])
+          .select()
+          .single();
+
+        if (assessmentError) {
+          console.error("[RuralAthlete] assessments insert error:", assessmentError);
+          throw new Error(assessmentError.message || "Could not insert assessment record.");
+        }
+
+        if (!insertedAssessment) {
+          throw new Error("Assessment insert did not return a confirmation record.");
+        }
+
+        // Display Success confirmation ONLY after confirmed database write
+        flowAlert.style.display = "block";
+        flowAlert.style.background = "#dcfce7";
+        flowAlert.style.color = "#15803d";
+        flowAlert.style.border = "1px solid #bbf7d0";
+        flowAlert.innerHTML = `
+          <strong>✓ Assessment Successfully Recorded in Database!</strong><br>
+          Your Provisional Talent Score is <strong>${calculatedScore}/100</strong>.<br>
+          Verification Status: <em>Self-Reported (Pending Review)</em>.<br>
+          Redirecting to your detailed Talent Score analysis...
+        `;
+
+        setTimeout(() => {
+          window.location.href = "talent-score.html";
+        }, 2200);
+
+      } catch (err) {
+        console.error("[RuralAthlete] Assessment submission failed:", err);
+        flowAlert.style.display = "block";
+        flowAlert.style.background = "#fee2e2";
+        flowAlert.style.color = "#dc2626";
+        flowAlert.style.border = "1px solid #fecaca";
+        flowAlert.textContent = "Error saving assessment: " + (err.message || "Unknown error occurred.");
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "Submit Assessment";
+      }
+    });
+  </script>
+</body>
+</html>

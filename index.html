@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuralAthlete | Discover Karnataka's Grassroots Talent</title>
+  <meta name="description" content="Discover talented athletes from rural Karnataka. Empowering athletes, coaches, and scouts through verified sports assessments.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Full-screen rotating Earth background -->
+  <div class="video-backdrop" aria-hidden="true">
+    <video autoplay muted loop playsinline poster="center-character.png">
+      <source src="earth-background.mp4" type="video/mp4">
+      <source src="assets/earth-background.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Main Cinematic Opening Stage -->
+  <main class="cinematic-stage">
+
+    <!-- Registration Panel (Left) -->
+    <section class="action-panel left-panel" aria-labelledby="registerHeading">
+      <span class="panel-eyebrow">Grassroots Platform</span>
+      <h1 class="panel-title" id="registerHeading">Every champion begins in a <span>village</span>.</h1>
+      <p class="panel-desc">
+        Create your verified athlete profile or register as an authorized scout to connect with Karnataka's rising sports stars.
+      </p>
+      <a href="register.html" class="panel-btn primary-btn" id="openRegisterBtn">
+        <span>Sign In</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Center Man / Character Stage (Natural Centered, No Eye-Tracking) -->
+    <div class="character-center" aria-label="RuralAthlete representative athlete">
+      <div class="character-aurora" aria-hidden="true"></div>
+      <div class="stage-pedestal" aria-hidden="true"></div>
+
+      <div class="character-figure-wrap" id="characterFigure">
+        <img 
+          src="center-character.png" 
+          alt="Young rural athlete ready for sports talent discovery" 
+          class="character-img"
+          id="characterImg"
+          onerror="this.onerror=null; this.src='assets/center-character.png';"
+        >
+      </div>
+    </div>
+
+    <!-- Login Panel (Right) -->
+    <section class="action-panel right-panel" aria-labelledby="loginHeading">
+      <span class="panel-eyebrow">Welcome Back</span>
+      <h2 class="panel-title" id="loginHeading">Ready to showcase your <span>potential</span>?</h2>
+      <p class="panel-desc">
+        Log in to view your talent score, access your sports assessments, or explore candidate profiles in the scouting portal.
+      </p>
+      <a href="login.html" class="panel-btn secondary-btn" id="openLoginBtn">
+        <span>Login</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+      </a>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

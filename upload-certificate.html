@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Certificate | RuralAthlete</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    .upload-container {
+      max-width: 760px;
+      margin: 3rem auto 6rem;
+      padding: 0 1.5rem;
+    }
+    .upload-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2.5rem;
+    }
+    .file-dropzone {
+      border: 2px dashed #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 1.25rem;
+    }
+    .file-dropzone:hover {
+      background: #eff6ff;
+      border-color: var(--accent-blue);
+    }
+    .file-dropzone input[type="file"] {
+      display: none;
+    }
+    .file-details-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: #e0f2fe;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .submission-list-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .cert-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Sticky Header -->
+  <header class="site-header">
+    <a href="home.html" class="brand-wrapper">
+      <div class="brand-symbol">R</div>
+      <span class="brand-text">RURAL <span>ATHLETE</span></span>
+    </a>
+    <div style="display: flex; gap: 1.25rem; align-items: center;">
+      <a href="athlete-dashboard.html" style="text-decoration: none; font-weight: 600; color: var(--text-secondary); font-size: 0.9rem;">← Dashboard</a>
+      <a href="home.html" style="text-decoration: none; font-weight: 600; color: var(--accent-blue); font-size: 0.9rem;">Home</a>
+    </div>
+  </header>
+
+  <main class="upload-container">
+    <div class="upload-card">
+      <span class="section-tag">Verification Portal</span>
+      <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0.25rem 0 0.5rem;">Upload Sports Certificate</h1>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.75rem;">
+        Submit sports awards and tournament certificates for administrator verification. Only verified documents earn official verification badges on candidate profiles.
+      </p>
+
+      <!-- Alert Message Feedback -->
+      <div id="uploadAlert" style="display: none; padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.9rem;"></div>
+
+      <form id="certificateForm">
+        <!-- 1. Tournament Name -->
+        <div class="filter-group" style="margin-bottom: 1.25rem;">
+          <label for="tournamentName" class="filter-label">Tournament Detail / Name *</label>
+          <input type="text" id="tournamentName" class="filter-control" placeholder="e.g. Karnataka State Rural Athletics Meet 2024" required>
+        </div>
+
+        <!-- 2. Award Title -->
+        <div class="filter-group" style="margin-bottom: 1.25rem;">
+          <label for="awardTitle" class="filter-label">Award Title *</label>
+          <input type="text" id="awardTitle" class="filter-control" placeholder="e.g. 1st Place - 100m Sprint (Gold Medal)" required>
+        </div>
+
+        <!-- 3. Sports Category -->
+        <div class="filter-group" style="margin-bottom: 1.25rem;">
+          <label for="certSport" class="filter-label">Sports Category *</label>
+          <select id="certSport" class="filter-control" required>
+            <option value="Football">Football</option>
+            <option value="Athletics" selected>Athletics / Track & Field</option>
+            <option value="Kabaddi">Kabaddi</option>
+            <option value="Volleyball">Volleyball</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Other">Other Sport</option>
+          </select>
+        </div>
+
+        <!-- 4. Certificate Upload (PDF, JPG, PNG; Max 5 MB) -->
+        <label class="filter-label" style="margin-bottom: 0.4rem; display: block;">Certificate File (PDF, JPG, PNG • Max 5 MB) *</label>
+        <div class="file-dropzone" id="dropzone" onclick="document.getElementById('pdfInput').click()">
+          <input type="file" id="pdfInput" accept=".pdf,.jpg,.jpeg,.png">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--accent-blue); margin-bottom: 0.5rem;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Click to select your certificate</p>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Allowed formats: PDF, JPG, PNG • Max file size: 5 MB</span>
+        </div>
+
+        <div class="file-details-preview" id="filePreview">
+          <span id="fileNameLabel">selected_file.pdf</span>
+          <button type="button" id="btnRemoveFile" style="background: none; border: none; color: #dc2626; cursor: pointer; font-weight: 700;">✕ Remove</button>
+        </div>
+
+        <!-- 5. Profile Visibility Setting -->
+        <div class="filter-group" style="margin-bottom: 1.75rem;">
+          <label for="certVisibility" class="filter-label">Document Visibility *</label>
+          <select id="certVisibility" class="filter-control" required>
+            <option value="public" selected>Public (Viewable on talent profile)</option>
+            <option value="scout_only">Scout Only (Authorized coaches & admins only)</option>
+          </select>
+        </div>
+
+        <!-- 6. Submit Achievement Button -->
+        <button type="submit" class="btn-primary-large" id="btnSubmitCert" style="width: 100%; justify-content: center;">
+          <span id="certBtnText">Submit Achievement for Verification</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Prior Submissions Status -->
+    <div class="submission-list-card">
+      <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Your Submitted Certificates</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Track review status by platform administrators.
+      </p>
+
+      <div id="certList">
+        <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center; padding: 1.5rem 0;" id="emptyCertNotice">
+          No certificates uploaded yet.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const form = document.getElementById("certificateForm");
+    const pdfInput = document.getElementById("pdfInput");
+    const dropzone = document.getElementById("dropzone");
+    const filePreview = document.getElementById("filePreview");
+    const fileNameLabel = document.getElementById("fileNameLabel");
+    const btnRemoveFile = document.getElementById("btnRemoveFile");
+    const uploadAlert = document.getElementById("uploadAlert");
+    const btnSubmitCert = document.getElementById("btnSubmitCert");
+    const certBtnText = document.getElementById("certBtnText");
+    const certList = document.getElementById("certList");
+
+    let selectedPdf = null;
+    let isUploading = false;
+
+    // File input handler & strict file type/size validation (.pdf, .jpg, .jpeg, .png; max 5 MB)
+    pdfInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+      const allowedExt = /\.(pdf|jpe?g|png)$/i;
+      if (!allowedTypes.includes(file.type) && !allowedExt.test(file.name)) {
+        showAlert("error", "Invalid file type. Only .pdf, .jpg, .jpeg, and .png files are permitted.");
+        pdfInput.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        showAlert("error", `File size exceeds the 5 MB limit (selected: ${sizeMb} MB). Please upload a smaller file.`);
+        pdfInput.value = "";
+        return;
+      }
+
+      selectedPdf = file;
+      fileNameLabel.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      filePreview.style.display = "flex";
+      dropzone.style.display = "none";
+      uploadAlert.style.display = "none";
+    });
+
+    btnRemoveFile.addEventListener("click", () => {
+      selectedPdf = null;
+      pdfInput.value = "";
+      filePreview.style.display = "none";
+      dropzone.style.display = "block";
+    });
+
+    // Form submission
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isUploading) return;
+
+      if (!selectedPdf) {
+        showAlert("error", "Please select a valid PDF certificate file before submitting.");
+        return;
+      }
+
+      const tournament = document.getElementById("tournamentName").value.trim();
+      const award = document.getElementById("awardTitle").value.trim();
+      const sport = document.getElementById("certSport").value;
+      const visibility = document.getElementById("certVisibility").value;
+
+      isUploading = true;
+      btnSubmitCert.disabled = true;
+      certBtnText.textContent = "Uploading securely to Supabase Storage...";
+
+      try {
+        if (!window.supabaseClient) {
+          throw new Error("Supabase connection is not available.");
+        }
+
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        const userId = session?.user?.id;
+
+        if (!userId) {
+          throw new Error("You must be logged in to upload certificates.");
+        }
+
+        // 1. Upload to Supabase Storage Bucket ('certificates')
+        const fileExt = (selectedPdf.name.split('.').pop() || 'pdf').toLowerCase();
+        const filePath = `${userId}/${Date.now()}.${fileExt}`;
+
+        const { data: uploadData, error: uploadError } = await supabaseClient
+          .storage
+          .from('certificates')
+          .upload(filePath, selectedPdf, {
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (uploadError) {
+          throw new Error("Storage upload failed: " + uploadError.message);
+        }
+
+        const storedPath = uploadData?.path || filePath;
+
+        // 2. Insert certificate metadata into database table
+        const { error: dbError } = await supabaseClient
+          .from('certificates')
+          .insert({
+            user_id: userId,
+            tournament_name: tournament,
+            award_title: award,
+            sports_category: sport,
+            file_path: storedPath,
+            file_name: selectedPdf.name,
+            visibility: visibility,
+            verification_status: 'Pending'
+          });
+
+        if (dbError) throw dbError;
+
+        showAlert("success", "Certificate submitted successfully! Status: Pending verification by administrator.");
+        form.reset();
+        btnRemoveFile.click();
+        loadCertificates();
+
+      } catch (err) {
+        showAlert("error", err.message || "Failed to complete upload.");
+      } finally {
+        isUploading = false;
+        btnSubmitCert.disabled = false;
+        certBtnText.textContent = "Submit Achievement for Verification";
+      }
+    });
+
+    // Load user's certificate history
+    async function loadCertificates() {
+      if (!window.supabaseClient) return;
+      certList.innerHTML = "";
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session?.user) return;
+
+        const { data, error } = await supabaseClient
+          .from('certificates')
+          .select('*')
+          .eq('user_id', session.user.id)
+          .order('created_at', { ascending: false });
+
+        if (error || !data || data.length === 0) {
+          return;
+        }
+
+        certList.innerHTML = data.map(item => `
+          <div class="cert-item" data-cert-id="${item.id}">
+            <div>
+              <strong>${item.tournament_name}</strong>
+              <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">
+                ${item.award_title} • ${item.sports_category} (${item.visibility})
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="${item.verification_status === 'Verified' ? 'badge-verified' : 'badge-provisional'}">
+                ${item.verification_status}
+              </span>
+              <button type="button" class="btn-view-cert" data-path="${item.file_path || ''}" data-url="${item.file_url || ''}" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #38bdf866;background:#0f172a;color:#38bdf8;cursor:pointer;font-size:0.8rem;">View</button>
+              <button type="button" class="btn-delete-cert" data-id="${item.id}" data-path="${item.file_path || ''}" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #ef444466;background:#7f1d1d33;color:#fca5a5;cursor:pointer;font-size:0.8rem;">Delete</button>
+            </div>
+          </div>
+        `).join("");
+
+        function normalizeStorageKey(raw) {
+          if (!raw) return "";
+          let key = String(raw).split("?")[0].trim();
+          const marker = key.includes("/object/public/certificates/")
+            ? "/object/public/certificates/"
+            : key.includes("/object/sign/certificates/")
+              ? "/object/sign/certificates/"
+              : null;
+          if (marker) {
+            key = key.split(marker)[1] || "";
+          }
+          key = key.replace(/^\/+/, "").replace(/^certificates\//, "");
+          try {
+            key = decodeURIComponent(key);
+          } catch (_) {}
+          return key;
+        }
+
+        certList.querySelectorAll(".btn-view-cert").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const rawPath = btn.dataset.path || btn.dataset.url;
+            const objectKey = normalizeStorageKey(rawPath);
+            try {
+              let targetUrl = "";
+              if (objectKey && supabaseClient) {
+                const { data: signedData, error: signedErr } = await supabaseClient.storage
+                  .from("certificates")
+                  .createSignedUrl(objectKey, 3600);
+                if (!signedErr && signedData?.signedUrl) {
+                  targetUrl = signedData.signedUrl;
+                } else {
+                  const { data: pubData } = supabaseClient.storage
+                    .from("certificates")
+                    .getPublicUrl(objectKey);
+                  if (pubData?.publicUrl) targetUrl = pubData.publicUrl;
+                }
+              }
+              if (!targetUrl) {
+                showAlert("error", "Certificate file path is missing or unavailable.");
+                return;
+              }
+              window.open(targetUrl, "_blank", "noopener,noreferrer");
+            } catch (err) {
+              showAlert("error", "Could not preview certificate: " + err.message);
+            }
+          });
+        });
+
+        certList.querySelectorAll(".btn-delete-cert").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Are you sure you want to permanently delete this certificate?")) return;
+            const certId = btn.dataset.id;
+            const filePath = btn.dataset.path;
+            try {
+              if (filePath) {
+                const storagePath = filePath.replace(/^certificates\//, "");
+                await supabaseClient.storage.from("certificates").remove([`certificates/${storagePath}`, storagePath]);
+              }
+              const { data: deletedRows, error: delErr } = await supabaseClient
+                .from("certificates")
+                .delete()
+                .eq("id", certId)
+                .eq("user_id", session.user.id)
+                .select("id");
+              if (delErr) throw delErr;
+              if (!deletedRows || deletedRows.length === 0) {
+                throw new Error("Delete was blocked by database permissions (RLS).");
+              }
+              btn.closest(".cert-item")?.remove();
+              showAlert("success", "Certificate deleted.");
+            } catch (err) {
+              showAlert("error", "Could not delete certificate: " + err.message);
+            }
+          });
+        });
+
+      } catch (e) {
+        console.warn("Load certificates notice:", e.message);
+      }
+    }
+
+    function showAlert(type, msg) {
+      uploadAlert.style.display = "block";
+      if (type === "error") {
+        uploadAlert.style.background = "#fee2e2";
+        uploadAlert.style.color = "#dc2626";
+        uploadAlert.style.border = "1px solid #fecaca";
+      } else {
+        uploadAlert.style.background = "#dcfce7";
+        uploadAlert.style.color = "#15803d";
+        uploadAlert.style.border = "1px solid #bbf7d0";
+      }
+      uploadAlert.textContent = msg;
+    }
+
+    loadCertificates();
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (typeof enforceRoleGuard === "function") {
+        await enforceRoleGuard(["athlete", "admin"]);
+      }
+    });
+  </script>
+</body>
+</html>
