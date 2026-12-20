@@ -126,7 +126,7 @@ function initSmoothScrollVideoHero() {
   const scrollVideo = document.getElementById("scrollVideo");
   const heroTitleWrapper = document.getElementById("heroTitleWrapper");
 
-  if (!heroContainer || !scrollVideo) return;
+  if (!heroContainer) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReducedMotion) {
@@ -140,7 +140,7 @@ function initSmoothScrollVideoHero() {
     return;
   }
 
-  scrollVideo.pause();
+  if (scrollVideo) scrollVideo.pause();
 
   let targetProgress = 0;
   let currentProgress = 0;
@@ -164,7 +164,7 @@ function initSmoothScrollVideoHero() {
     // Smooth lerp interpolation factor (0.10 gives fluid video feel)
     currentProgress += (targetProgress - currentProgress) * 0.10;
 
-    if (scrollVideo.duration) {
+    if (scrollVideo && scrollVideo.duration) {
       scrollVideo.currentTime = currentProgress * scrollVideo.duration;
     }
 
